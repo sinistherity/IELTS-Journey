@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | IELTS Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="login">
+  <div class="card">
+    <a class="logo" href="index.html">IELTS <b>Journey</b></a>
+    <h2 style="font-size:1.5rem;margin-top:22px">Welcome back</h2>
+    <p class="lead" style="font-size:.95rem">Use the login I sent you after payment.</p>
+    <form id="f">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn main" type="submit" style="width:100%;margin-top:6px">Log in</button>
+    </form>
+    <p style="margin-top:20px;font-size:.9rem;color:var(--muted)">No account yet? <a href="index.html#contact" style="color:var(--neon)">Message me</a>. Accounts are created by hand.</p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb = supabase.createClient(
+  "https://okmdmucczjiircvorrrq.supabase.co",
+  "sb_publishable_rAznIPXrpct00-YOrC-YYQ_pMzmfbv8"
+);
+const NEXT = "course.html"; // the logged-in area, built in the next step
+sb.auth.getSession().then(({data}) => { if (data.session) location.href = NEXT; });
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  err.textContent = "";
+  const { error } = await sb.auth.signInWithPassword({
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("pw").value
+  });
+  if (error) { err.textContent = "Wrong email or password. Check them and try again."; return; }
+  location.href = NEXT;
+});
+</script>
+</body>
+</html>
