@@ -3,80 +3,374 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELTS Journey: the whole course in one place</title>
-<meta name="description" content="Academic English, exam strategy, curated practice and personal feedback for IELTS, all on one platform.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<title>IELTS Journey</title>
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0617;--lav:#c9b6f7;--pink:#f0a6e4;--line:rgba(205,195,240,.4)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#e9e2fa;font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+main{position:relative;overflow:hidden}
+/* grain: static, fine */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* background layer (parallax) */
+.bgw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform}
+.nebw{position:absolute;left:0;top:0;width:100%;height:max(100svh,56.25vw)}
+.neb{position:absolute;inset:-16%;background:center/cover no-repeat;will-change:transform}
+.neb-a{background-image:url(assets/neb_a.webp);animation:nA 13s ease-in-out infinite}
+.neb-b{background-image:url(assets/neb_b.webp);animation:nB 17s ease-in-out infinite}
+@keyframes nA{0%,100%{transform:translate(0,0) scale(1);opacity:.8}50%{transform:translate(-10vw,11vh) scale(1.08);opacity:1}}
+@keyframes nB{0%,100%{transform:translate(0,0) scale(1);opacity:1}50%{transform:translate(9vw,-8vh) scale(1.08);opacity:.8}}
+.b{position:absolute;border-radius:50%;animation:drift var(--d,28s) ease-in-out infinite}
+@keyframes drift{0%,100%{translate:0 0;scale:1}50%{translate:3vw 2.5vh;scale:1.08}}
+.sp{position:absolute;background:#fff;width:var(--s);height:var(--s);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:tw var(--t) ease-in-out var(--dl) infinite}
+@keyframes tw{0%,100%{opacity:0;transform:translateY(0) scale(.5)}50%{opacity:.85;transform:translateY(-10px) scale(1) rotate(20deg)}}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:.4s}
+header.s{background:rgba(12,6,23,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:14px 28px;border-bottom:1px solid rgba(255,255,255,.16)}
+.logo{display:block;width:168px;height:58px;overflow:hidden}
+.logo img{width:200px;margin:-28px 0 0 -16px;display:block}
+nav{display:flex;align-items:center;gap:38px}
+nav a{color:#ece6fb;text-decoration:none;font-size:15px;opacity:.9;transition:color .5s,opacity .5s}
+nav a:hover{opacity:1;color:var(--pink)}
+.pill{transition:background .6s ease,box-shadow .7s ease,transform .6s cubic-bezier(.2,.7,.2,1),color .5s,border-color .6s;display:inline-block;padding:11px 26px;border-radius:999px;border:1px solid rgba(220,210,255,.5);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(190,150,255,.25),inset 0 0 12px rgba(255,255,255,.07)}
+.pill:hover{background:rgba(240,166,228,.18);box-shadow:0 0 34px rgba(240,166,228,.5),inset 0 0 14px rgba(255,255,255,.1);transform:translateY(-2px);color:#fff!important}
+/* hero */
+.hero{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center}
+.stage{position:relative;width:100%;aspect-ratio:16/9}
+.stage>*{position:absolute;inset:0;width:100%;height:100%}
+#heroCanvas{pointer-events:none}
+.ll{pointer-events:none;overflow:visible}
+.cta{position:absolute;inset:auto;left:50%;top:76.4%;width:auto;height:auto;transform:translateX(-50%);font-size:17px;color:#fff;text-decoration:none;padding:14px 36px}
+.cta:hover{transform:translateX(-50%) translateY(-2px)}
+@media (max-aspect-ratio:1/1){.stage{width:150vw;margin-left:-25vw}.cta{top:84%;left:50%}}
+/* spine: the journey line */
+.spine{position:absolute;left:50%;width:1px;z-index:1;background:linear-gradient(var(--line),rgba(205,195,240,.12));pointer-events:none}
+.spine i{position:absolute;left:0;top:0;width:1px;height:0;background:linear-gradient(#f0a6e4,#c9b6f7);box-shadow:0 0 10px #f0a6e4}
+/* sections */
+.sec{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:110px 28px 40px;text-align:center}
+.node{display:block;width:12px;height:12px;margin:0 auto 26px;border-radius:50%;background:var(--bg);border:1px solid var(--lav);box-shadow:0 0 0 7px rgba(201,182,247,.1),0 0 18px rgba(201,182,247,.6);position:relative}
+.eye{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);opacity:.85}
+h2{font:500 clamp(2.3rem,5.4vw,3.9rem)/1.05 "Cormorant Garamond",serif;margin:10px 0 16px}
+h2 em{font-style:italic;background:linear-gradient(90deg,#e0d0ff,#f4a9e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:560px;margin:0 auto 54px;opacity:.72}
+.grid{display:grid;gap:22px;text-align:left}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}
+.card{position:relative;padding:34px 30px;border-radius:30px;background:rgba(255,255,255,.045);border:1px solid rgba(220,210,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -30px rgba(0,0,0,.6)}
+.card:hover{transform:translateY(-6px);border-color:rgba(240,166,228,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 70px -25px rgba(214,110,210,.45)}
+.card.hot{background:linear-gradient(160deg,rgba(214,130,222,.2),rgba(130,100,230,.12));border-color:rgba(240,166,228,.45)}
+.card h3{font:500 1.9rem "Cormorant Garamond",serif}
+.price{font:500 2.7rem/1.2 "Cormorant Garamond",serif;margin:6px 0 14px;color:#f7d9f4}
+.price small{font:300 14px Manrope;opacity:.6}
+.card ul{list-style:none;padding:0;margin:0 0 26px;font-size:15px;opacity:.82}
+.card li{padding:7px 0 7px 24px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;background:var(--pink);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.card .pill{width:100%;text-align:center;color:#fff;text-decoration:none;font-size:15px}
+.tag{position:absolute;top:-13px;right:26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:99px;background:linear-gradient(90deg,#b79af0,#ec9ddf);color:#1a0b2b;font-weight:600}
+.num{font:italic 500 3rem/1 "Cormorant Garamond",serif;color:var(--pink);opacity:.9}
+.card p{opacity:.75;font-size:15px;margin-top:8px}
+.card h4{font:600 17px Manrope;margin-top:10px}
+footer{position:relative;z-index:2;text-align:center;padding:120px 28px 70px}
+footer .row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+footer a{color:#fff;text-decoration:none;font-size:15px}
+footer small{display:block;margin-top:60px;opacity:.45;font-size:12px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .8s cubic-bezier(.2,.7,.2,1),border-color .7s ease,box-shadow .8s ease,background .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav a:not(.pill){display:none}.g3,.g4{grid-template-columns:1fr}.logo{width:140px;height:48px}.logo img{width:166px;margin:-23px 0 0 -13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="#top">IELTS <b>Journey</b></a>
-  <div class="links"><a href="#inside">What's inside</a><a href="#plans">Plans</a><a href="#contact">Contact</a><a class="btn" href="login.html">Log in</a></div>
-</div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>One platform.<span>Zero tab chaos.</span></h1>
-    <p>Real academic English, the exam's structure and tricks, the best practice resources I used myself, and feedback from an actual human. Everything you need to prepare, in one place.</p>
-    <div class="cta"><a class="btn main" href="#plans">See the plans</a><a class="btn" href="#contact">Talk to me first</a></div>
-  </div>
-  <aside class="path" aria-label="Course path">
-    <h3>Your route through the course</h3>
-    <div class="step"><i class="dot"></i><div>Build your English<small>Grammar, vocabulary, academic language</small></div></div>
-    <div class="step"><i class="dot"></i><div>Crack the exam<small>Every section: structure, strategy, hacks</small></div></div>
-    <div class="step"><i class="dot"></i><div>Practice for real<small>Interactive tests, checked instantly</small></div></div>
-    <div class="step"><i class="dot"></i><div>Get feedback<small>Your writing and speaking, checked by me</small></div></div>
-  </aside>
+<header id="hd"><div class="nav">
+  <a class="logo" href="#top"><img src="assets/logo.png" alt="IELTS Journey"></a>
+  <nav><a href="#plans">Plans</a><a href="#benefits">Benefits</a><a href="#how">How it works</a><a class="pill" href="login.html">Log in</a></nav>
 </div></header>
 
-<section id="inside"><div class="wrap">
-  <h2>Everything in one place</h2>
-  <p class="lead">I built this because I prepared for IELTS myself, and spent half the time hunting for decent material. Here the good stuff is already picked and organized.</p>
-  <div class="grid">
-    <div class="card"><h3>Language that actually levels you up</h3><p>Clear explanations of grammar and academic English, taught directly in English, with tables and examples.</p></div>
-    <div class="card"><h3>Exam structure and hacks</h3><p>What each section tests, how it is scored, and the strategies that save time and points.</p></div>
-    <div class="card"><h3>Hand-picked practice resources</h3><p>The reading and listening tools that helped me, plus useful videos, all linked inside the lessons.</p></div>
-    <div class="card"><h3>Interactive tests</h3><p>Exercises and tests that check your answers instantly. No more forms and spreadsheets.</p></div>
-    <div class="card"><h3>Vocabulary in your language</h3><p>Pick your native language and jump from any word to its translation in context with one click.</p></div>
-    <div class="card"><h3>A real person on your side</h3><p>Submit essays and speaking recordings and get personal feedback, depending on your plan.</p></div>
-  </div>
-</div></section>
+<main id="top">
+<div class="bgw"><div class="bg" id="bg">
+  <div class="nebw"><div class="neb neb-a"></div><div class="neb neb-b"></div></div>
+  <div class="b" style="left:58vw;top:150vh;width:56vw;height:38vh;rotate:-12deg;background:radial-gradient(closest-side,rgba(172,124,238,.5),transparent);--d:36s"></div>
+  <div class="b" style="left:-18vw;top:235vh;width:58vw;height:40vh;rotate:14deg;background:radial-gradient(closest-side,rgba(218,112,212,.42),transparent);--d:31s"></div>
+  <div class="b" style="left:52vw;top:315vh;width:60vw;height:38vh;background:radial-gradient(closest-side,rgba(88,132,186,.4),transparent);--d:38s"></div>
+  <div class="b" style="left:-10vw;top:395vh;width:56vw;height:34vh;rotate:-10deg;background:radial-gradient(closest-side,rgba(142,118,235,.42),transparent);--d:33s"></div>
+  <!-- decorative orbits that carry on down the page -->
+  <svg style="position:absolute;left:0;top:0;width:100%;height:100%" fill="none" stroke="rgba(205,195,240,.3)" stroke-width="1" id="orb"></svg>
+</div></div>
 
-<section id="plans"><div class="wrap">
-  <h2>Pick your level of support</h2>
-  <p class="lead">Same course in every plan. You choose how much personal guidance comes with it.</p>
-  <div class="plans">
-    <div class="card plan">
-      <h3>Autonomous</h3><div class="price">€199</div><p class="sub">For self-driven learners who just need the best map.</p>
-      <ul><li>Full lesson library</li><li>Curated reading and listening resources</li><li>Interactive tests with instant checking</li><li>Vocabulary translations in your language</li><li class="no">Personal essay checks and feedback</li><li class="no">Speaking monologue checks</li><li class="no">Direct access for questions</li><li class="no">Individual strategy</li></ul>
-      <a class="btn" href="#contact">Choose Autonomous</a>
-    </div>
-    <div class="card plan hot">
-      <span class="tag">Most popular</span>
-      <h3>Supervised</h3><div class="price">€259</div><p class="sub">The full course plus me, checking your weakest sections.</p>
-      <ul><li>Full lesson library</li><li>Curated reading and listening resources</li><li>Interactive tests with instant checking</li><li>Vocabulary translations in your language</li><li>Personal essay checks and feedback</li><li>Speaking monologue checks</li><li class="no">Direct access for questions</li><li class="no">Individual strategy</li></ul>
-      <a class="btn main" href="#contact">Choose Supervised</a>
-    </div>
-    <div class="card plan">
-      <h3>Individual</h3><div class="price">€299</div><p class="sub">Everything, plus a strategy built around you.</p>
-      <ul><li>Full lesson library</li><li>Curated reading and listening resources</li><li>Interactive tests with instant checking</li><li>Vocabulary translations in your language</li><li>Personal essay checks and feedback</li><li>Speaking monologue checks</li><li>Direct access for questions</li><li>Individual strategy</li></ul>
-      <a class="btn" href="#contact">Choose Individual</a>
-    </div>
+<section class="hero">
+  <div class="stage" id="stage">
+    <img class="base" src="assets/hero.webp" alt="Because learning is a Journey">
+    <canvas id="heroCanvas" role="img" aria-label="Because learning is a Journey"></canvas>
+    <!-- lower-left orbits (missing from the 16:9 PNG) -->
+    <svg class="ll" viewBox="0 0 1344 756" fill="none" stroke="rgba(205,195,240,.42)" stroke-width="1"><circle cx="-110" cy="850" r="461"/><circle cx="-110" cy="850" r="390" stroke-dasharray="5 5" stroke-opacity=".7"/><circle cx="298" cy="646" r="6.5" fill="#b9a4f5" stroke="none"/><path d="M120 480V690M108 445h24M120 433v24"/><path d="M455 575h14M462 568v14" stroke-opacity=".6"/></svg>
+    <a class="pill cta" href="#plans">Explore options</a>
   </div>
-</div></section>
+</section>
+<div class="spine" id="spine"><i id="fill"></i></div>
 
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Let's talk before you pay</h2>
-  <p class="lead">Message me, tell me your target score and deadline, and we'll find the right plan. After payment you get your personal login.</p>
-  <div class="cta">
-    <a class="btn main" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp @sinistherity</a>
-    <a class="btn" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
-    <a class="btn" href="mailto:">Email</a>
+<section class="sec" id="plans">
+  <i class="node"></i><span class="eye">Plans</span>
+  <h2>Pick your <em>route</em></h2>
+  <p class="sub">Three ways to travel. Same destination: the band score you need.</p>
+  <!-- PLACEHOLDER plan names / prices / features: replace with real ones -->
+  <div class="grid g3">
+    <div class="card rv"><h3>Autonomous</h3><div class="price">€ 199<small> / one-time</small></div><ul><li>Language knowledge module</li><li>Exam structure &amp; hacks</li><li>Interactive tests</li></ul><a class="pill" href="#contact">Choose Starter</a></div>
+    <div class="card hot rv" style="transition-delay:.1s"><span class="tag">Most popular</span><h3>Full Journey</h3><div class="price">€ 259<small> / one-time</small></div><ul><li>Everything in Starter</li><li>Essay feedback from me</li><li>Curated reading &amp; listening</li></ul><a class="pill" href="#contact">Choose Full Journey</a></div>
+    <div class="card rv" style="transition-delay:.2s"><h3>Personal</h3><div class="price">€ 299<small> / one-time</small></div><ul><li>Everything in Full Journey</li><li>1-on-1 chat support</li><li>Custom study plan</li></ul><a class="pill" href="#contact">Choose Individual</a></div>
   </div>
-</div></section>
+</section>
 
-<footer>IELTS Journey. Already a student? <a href="login.html" style="color:var(--neon)">Log in</a></footer>
+<section class="sec" id="benefits">
+  <i class="node"></i><span class="eye">Benefits</span>
+  <h2>Why this <em>works</em></h2>
+  <p class="sub">Everything in one place, so you never need to leave to find a missing piece.</p>
+  <div class="grid g4">
+    <div class="card rv"><h4>All-in-one platform</h4><p>Lessons, tests, videos and resources on one site.</p></div>
+    <div class="card rv" style="transition-delay:.08s"><h4>Real feedback</h4><p>Your essays are read and answered personally.</p></div>
+    <div class="card rv" style="transition-delay:.16s"><h4>Vocabulary in your language</h4><p>Pick your native language and every word links to its translation.</p></div>
+    <div class="card rv" style="transition-delay:.24s"><h4>Built by a student</h4><p>Made from what actually helped me prepare.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <i class="node"></i><span class="eye">How it works</span>
+  <h2>Three steps, <em>zero chaos</em></h2>
+  <p class="sub">&nbsp;</p>
+  <div class="grid g3">
+    <div class="card rv"><div class="num">01</div><h4>Choose a plan</h4><p>Pick the route that fits you and message me.</p></div>
+    <div class="card rv" style="transition-delay:.1s"><div class="num">02</div><h4>Get your access</h4><p>After payment and a quick personal chat, you receive your login.</p></div>
+    <div class="card rv" style="transition-delay:.2s"><div class="num">03</div><h4>Start the journey</h4><p>Study at your pace, test yourself, send essays, improve.</p></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Ready to <em>begin</em>?</h2>
+  <p class="sub" style="margin-bottom:0">Write to me directly, I answer personally.</p>
+  <div class="row"><a class="pill" href="#">WhatsApp</a><a class="pill" href="#">Telegram</a><a class="pill" href="#">Email</a></div>
+  <small>© IELTS Journey</small>
+</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const hd = $('#hd'), bg = $('#bg'), main = $('main'), stage = $('#stage'), spine = $('#spine'), fill = $('#fill');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1. sparkles (CSS-animated, opacity/transform only = cheap) ---------- */
+(() => {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 44; i++) {
+    const e = document.createElement('i');
+    e.className = 'sp';
+    const size = 4 + Math.random() * 9;
+    e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;--s:${size}px;--t:${5 + Math.random() * 6}s;--dl:-${Math.random() * 10}s`;
+    frag.appendChild(e);
+  }
+  bg.appendChild(frag);
+})();
+
+/* ---------- 2. orbits down the page (real pixels so circles stay circles) ---------- */
+function drawOrbits() {
+  const svg = $('#orb'), W = bg.offsetWidth, H = bg.offsetHeight, k = Math.min(W, 1400) / 1000;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  // [x, y (as fraction of page), radii, which radius is dashed, dot distance, dot angle]
+  const orbits = [
+    [.93, .24, [170, 235],      1, 235,  60],
+    [.06, .39, [230, 290],      1, 290,  50],
+    [.90, .58, [120, 170, 220], 2, 220, -110],
+    [.11, .76, [150, 205],      1, 205, 110],
+    [.88, .89, [260],          -1, 260, 200]
+  ];
+  let html = '';
+  orbits.forEach(([x, y, radii, dashed, dotDist, dotAngle]) => {
+    const cx = x * W, cy = y * H;
+    radii.forEach((r, i) => {
+      html += `<circle cx="${cx}" cy="${cy}" r="${r * k}" ${i === dashed ? 'stroke-dasharray="5 6"' : ''}/>`;
+    });
+    const a = dotAngle * Math.PI / 180;
+    html += `<circle cx="${cx + Math.cos(a) * dotDist * k}" cy="${cy + Math.sin(a) * dotDist * k}" r="4.5" fill="#b9a4f5" stroke="none"/>`;
+  });
+  svg.innerHTML = html;
+}
+addEventListener('resize', drawOrbits);
+addEventListener('load', drawOrbits);
+drawOrbits();
+
+/* ---------- 3. scroll: parallax, header, journey line ----------
+   layout is measured once (place), the scroll handler only does cheap maths, once per frame */
+let spineTop = 0, spineH = 0, scrollTick = false;
+function sync() {
+  const sy = scrollY;
+  bg.style.transform = `translateY(${sy * .22}px)`;
+  hd.classList.toggle('s', sy > 30);
+  fill.style.height = Math.max(0, Math.min(spineH, sy + innerHeight * .62 - spineTop)) + 'px';
+}
+function place() {
+  const r = stage.getBoundingClientRect(), m = main.getBoundingClientRect();
+  spineTop = r.top - m.top + r.height * .956;
+  spineH = $('#contact').offsetTop - spineTop - 20;
+  spine.style.top = spineTop + 'px';
+  spine.style.height = spineH + 'px';
+  sync();
+}
+addEventListener('scroll', () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => { scrollTick = false; sync(); });
+}, { passive: true });
+addEventListener('resize', place);
+addEventListener('load', place);
+place();
+
+/* ---------- 4. fade-in cards ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+
+/* ---------- 5. cursor: proximity distortion on the hero picture ----------
+   Same idea as the letter effect you liked, but for a picture:
+   - the hero is painted on a <canvas> (identical pixels to the <img>, so nothing changes at rest)
+   - around the cursor, a soft round patch of the picture is stretched, skewed and dragged sideways,
+     slightly blurred, and split into a pink edge (one side) and a blue edge (other side)
+   - strength is strongest at the cursor and melts to zero at the patch edge (feathered, no hard circle)
+   - the patch follows the cursor with a little lag (that lag drives the skew/drag) and eases away
+     when the cursor leaves
+   - only the small box around the patch is redrawn, and the loop sleeps when nothing moves
+   - draws only, never reads pixels, so it works from a plain folder (file://) */
+(() => {
+  const canvas = $('#heroCanvas'), baseImg = $('.base');
+  if (!canvas || reduceMotion || matchMedia('(hover: none)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  const pc = document.createElement('canvas'), pctx = pc.getContext('2d');   // the distorted patch
+  const tc = document.createElement('canvas'), tctx = tc.getContext('2d');   // colour-edge helper
+
+  // --- tweakables (screen px unless noted) ---
+  const RADIUS  = 80;   // how far from the cursor the picture reacts
+  const SPLIT   = 3;     // pink/blue edge offset at full strength (the "RGB" amount)
+  const DRAG    = .22;   // how far the picture is dragged sideways by cursor lag
+  const SKEW    = .90;   // degrees of skew per px of lag (max 6)
+  const STRETCH = .010;   // vertical stretch at full strength (.07 = 7%)
+  const BLUR    = 1;     // px of blur at full strength
+  const FOLLOW  = .60;   // how quickly the patch catches the cursor (0..1)
+  const EASE    = .05;   // how quickly the effect fades in / out (0..1)
+  // -------------------------------------------
+
+  let ready = false, scale = 1, R = 150, W = 0, H = 0;
+  let tx = 0, ty = 0, x = 0, y = 0, k = 0, target = 0, running = false, dirty = null;
+
+  function measure() {
+    if (!W) return;
+    scale = W / stage.clientWidth;                  // image pixels per screen pixel
+    R = Math.round(RADIUS * scale);
+    pc.width = pc.height = tc.width = tc.height = R * 2;
+  }
+  function start() {
+    if (!baseImg.naturalWidth) return;
+    W = canvas.width = baseImg.naturalWidth;
+    H = canvas.height = baseImg.naturalHeight;
+    ctx.drawImage(baseImg, 0, 0);
+    baseImg.style.visibility = 'hidden';            // the canvas shows the identical picture now
+    measure();
+    ready = true;
+  }
+  if (baseImg.complete) start(); else baseImg.addEventListener('load', start, { once: true });
+  addEventListener('resize', measure);
+
+  function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+  addEventListener('pointermove', e => {
+    if (!ready || e.pointerType === 'touch') return;
+    const b = stage.getBoundingClientRect();
+    const px = e.clientX - b.left, py = e.clientY - b.top;
+    const inside = px >= 0 && py >= 0 && px <= b.width && py <= b.height;
+    if (inside) {
+      tx = px * scale; ty = py * scale;
+      if (target === 0 && k < .01) { x = tx; y = ty; }   // appear right under the cursor
+    }
+    target = inside ? 1 : 0;
+    wake();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { target = 0; wake(); });
+
+  // soft falloff: strongest in the middle, ~0 at the edge (like the k*k in the letter version)
+  function falloff(g, ox, oy, r, ctx2) {
+    const gr = ctx2.createRadialGradient(ox, oy, 0, ox, oy, r);
+    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.25, 'rgba(0,0,0,.6)');
+    gr.addColorStop(.5, 'rgba(0,0,0,.25)'); gr.addColorStop(.75, 'rgba(0,0,0,.06)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    return gr;
+  }
+
+  function paint(cx, cy) {
+    const r = R, d = r * 2;
+    const lag = (tx - x) / scale;                                   // screen px the cursor is ahead of the patch
+    const shift = -lag * DRAG * scale * k;                          // drag against the motion
+    const skew = Math.max(-6, Math.min(6, -lag * SKEW)) * k * Math.PI / 180;
+    const sy = 1 + STRETCH * k, sx = 1 + STRETCH * .35 * k;
+    const split = SPLIT * scale * k;
+
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    pctx.globalCompositeOperation = 'source-over'; pctx.globalAlpha = 1; pctx.filter = 'none';
+    pctx.clearRect(0, 0, d, d);
+    pctx.translate(r + shift, r);                                   // transform everything about the patch centre
+    pctx.transform(1, 0, Math.tan(skew), 1, 0, 0);
+    pctx.scale(sx, sy);
+    pctx.translate(-r, -r);
+
+    // coloured edges: silhouette of the picture tinted pink / blue, nudged left and right
+    const tinted = (color, dx, alpha) => {
+      tctx.globalCompositeOperation = 'source-over';
+      tctx.clearRect(0, 0, d, d);
+      tctx.drawImage(baseImg, cx - r, cy - r, d, d, 0, 0, d, d);
+      tctx.globalCompositeOperation = 'source-in';
+      tctx.fillStyle = color; tctx.fillRect(0, 0, d, d);
+      pctx.globalAlpha = alpha; pctx.drawImage(tc, dx, 0);
+    };
+    if (split > .2) { tinted('rgb(255,90,170)', split, .75); tinted('rgb(90,200,255)', -split, .65); }
+
+    // the picture itself, a touch blurred
+    pctx.globalAlpha = 1;
+    pctx.filter = `blur(${(BLUR * scale * k).toFixed(2)}px)`;
+    pctx.drawImage(baseImg, cx - r, cy - r, d, d, 0, 0, d, d);
+    pctx.filter = 'none';
+
+    // feather the patch edge
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    pctx.globalCompositeOperation = 'destination-in';
+    pctx.fillStyle = falloff(null, r, r, r, pctx); pctx.fillRect(0, 0, d, d);
+
+    // swap it in: erase the original under the patch with the same feather, then lay the patch down
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.globalAlpha = k; ctx.fillStyle = falloff(null, cx, cy, r, ctx);
+    ctx.fillRect(cx - r, cy - r, d, d);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(pc, 0, 0, d, d, cx - r, cy - r, d, d);
+    ctx.globalAlpha = 1;
+  }
+
+  function frame() {
+    x += (tx - x) * FOLLOW; y += (ty - y) * FOLLOW;
+    k += (target - k) * EASE;
+    const lagging = Math.abs(tx - x) > .3 || Math.abs(ty - y) > .3 || Math.abs(target - k) > .004;
+    if (!lagging) k = target;
+
+    const cx = Math.round(x), cy = Math.round(y), pad = 3;
+    const now = { x0: cx - R - pad, y0: cy - R - pad, x1: cx + R + pad, y1: cy + R + pad };
+    const box = dirty ? { x0: Math.min(dirty.x0, now.x0), y0: Math.min(dirty.y0, now.y0), x1: Math.max(dirty.x1, now.x1), y1: Math.max(dirty.y1, now.y1) } : now;
+    const bx = Math.max(0, box.x0), by = Math.max(0, box.y0), bw = Math.min(W, box.x1) - bx, bh = Math.min(H, box.y1) - by;
+    if (bw > 0 && bh > 0) {
+      ctx.clearRect(bx, by, bw, bh);
+      ctx.drawImage(baseImg, bx, by, bw, bh, bx, by, bw, bh);
+      if (k > .003) { ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip(); paint(cx, cy); ctx.restore(); }
+    }
+    dirty = k > .003 ? now : null;
+    if (lagging) requestAnimationFrame(frame); else running = false;
+  }
+})();
+</script>
 </body>
 </html>
