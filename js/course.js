@@ -131,7 +131,6 @@ async function route() {
   const pr = $("practice");
   pr.href = "#" + (lesson.practice || id);
   pr.toggleAttribute("aria-disabled", !lesson.practice);
-  $("soon").hidden = !!lesson.practice;
 
   const html = await getFile(lesson.file);
   if (id !== location.hash.slice(1)) return;   // you already clicked something else
