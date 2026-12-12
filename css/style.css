@@ -3,7 +3,7 @@
    Extracted from the index page. Every page links this file.
    Sections: 1 tokens · 2 base · 3 atmosphere · 4 header · 5 buttons
              6 type · 7 layout · 8 cards · 9 forms · 10 course components
-             11 footer · 12 reveal · 13 responsive / reduced motion
+             11 footer · 12 auth · 13 reveal · 14 phones / reduced motion
    Asset paths are relative to THIS file (../assets/...), so it works from any folder depth.
    ========================================================================== */
 
@@ -49,22 +49,23 @@
 
 /* 2. BASE ---------------------------------------------------------------- */
 *        { box-sizing: border-box; margin: 0; }
-html     { scroll-behavior: smooth; }
+html     { scroll-behavior: smooth; background: var(--bg); }
 body {
+  position: relative;
   background: var(--bg);
   color: var(--ink);
   font: 400 16px/1.6 var(--sans);
   overflow-x: hidden;
 }
-main     { position: relative; }
-img      { max-width: 100%; }
+main     { position: relative; overflow-x: clip; }
 ::selection { background: rgba(240,166,228,.35); color: #fff; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 
-/* grain: static + fine, sits above everything */
+/* grain: static + fine, sits above everything. absolute (not fixed) on purpose:
+   iPhone Safari clips fixed layers short of the screen edges, this covers the whole page */
 body::after {
   content: "";
-  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  position: absolute; inset: 0; z-index: 60; pointer-events: none;
   opacity: var(--grain);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -97,6 +98,15 @@ body::after {
 @keyframes tw { 0%,100% { opacity: 0;   transform: translateY(0) scale(.5); }
                 50%     { opacity: .85; transform: translateY(-10px) scale(1) rotate(20deg); } }
 
+/* sparkle that fades in place (no float) */
+.sp-still {
+  position: absolute; background: #fff; width: var(--s); height: var(--s);
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  opacity: 0; pointer-events: none;
+  animation: fadeStill var(--t) ease-in-out var(--dl) infinite;
+}
+@keyframes fadeStill { 0%,100% { opacity: 0; } 50% { opacity: .85; } }
+
 /* .ambient = fixed full-screen atmosphere for every page that isn't the index.
    js/site.js builds it when <body data-ambient> is set. */
 .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -113,11 +123,12 @@ body::after {
 
 
 /* 4. HEADER -------------------------------------------------------------- */
-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: .4s; }
+header { position: fixed; top: -90px; left: 0; right: 0; padding-top: 90px; z-index: 40; transition: .4s; }   /* -90/+90 = reaches the screen top on iPhone Safari */
 header.s { background: rgba(12,6,23,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .nav {
   display: flex; align-items: center; justify-content: space-between;
   max-width: 1280px; margin: 0 auto; padding: 14px 28px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid rgba(255,255,255,.16);
 }
 .logo     { display: block; width: 168px; height: 58px; overflow: hidden; }
@@ -147,6 +158,7 @@ button.pill { font: inherit; font-size: 15px; color: #fff; cursor: pointer; }
 /* solid = the one main action on a screen (submit, "Start lesson") */
 .pill.solid { background: var(--grad-btn); border-color: transparent; color: #1a0b2b; font-weight: 600; }
 .pill.solid:hover { background: linear-gradient(90deg,#c4aaf5,#f3b0e8); color: #1a0b2b !important; }
+.pill.cta { font-size: 17px; font-weight: 700; padding: 14px 36px; color: #fff; }   /* the big call-to-action */
 .pill.block { display: block; width: 100%; text-align: center; }
 .pill[disabled] { opacity: .5; pointer-events: none; }
 
@@ -321,14 +333,37 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
 .rv.in { opacity: 1; transform: none; }
 
 
-/* 14. RESPONSIVE + REDUCED MOTION ----------------------------------------- */
+/* 14. PHONES (≤860px): everything a bit smaller + swipeable rows ------- */
 @media (max-width: 860px) {
   nav a:not(.pill) { display: none; }
   .g2, .g3, .g4 { grid-template-columns: 1fr; }
-  .logo     { width: 140px; height: 48px; }
-  .logo img { width: 166px; margin: -23px 0 0 -13px; }
-  .page     { padding-top: 110px; }
+  body      { font-size: 15px; }
+  .logo     { width: 129px; height: 44px; }
+  .logo img { width: 153px; margin: -21px 0 0 -12px; }
+  .nav      { padding: 7px 18px; padding-top: calc(7px + env(safe-area-inset-top, 0px)); }
+  .nav .pill { padding: 8px 18px; font-size: 15px; }
+  .pill     { padding: 7px 16px; font-size: 13px; }
+  .pill.cta { font-size: 16px; padding: 7px 22px; }
+  .sec      { padding: 80px 20px 30px; }
+  .page     { padding: 110px 20px 70px; }
+  h2        { font-size: clamp(1.9rem,8.4vw,2.5rem); }
+  .sub      { margin-bottom: 38px; font-size: 14.5px; }
+  .grid     { gap: 16px; }
+  .card     { padding: 26px 22px; border-radius: 26px; }
+  .card h3  { font-size: 1.6rem; }
+  .card .pill { font-size: 14px; }
+  .price    { font-size: 2.3rem; }
+  .num      { font-size: 2.5rem; }
+  footer    { padding: 90px 20px 50px; }
   .auth .card { padding: 34px 24px; }
+
+  /* .swipe on a .grid = cards in a sideways swiper with snapping (put .dots after it) */
+  .swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 24px 11vw 44px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > .card { flex: 0 0 78vw; scroll-snap-align: center; }
+  .dots   { display: flex; justify-content: center; gap: 9px; margin-top: -6px; }
+  .dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(201,182,247,.3); transition: width .4s, background .4s, box-shadow .4s; cursor: pointer; }
+  .dots i.on { width: 20px; background: var(--pink); box-shadow: 0 0 10px var(--pink); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
