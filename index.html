@@ -20,7 +20,6 @@
 .hero{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center}
 .stage{position:relative;width:100%;aspect-ratio:16/9}
 .stage>*{position:absolute;inset:0;width:100%;height:100%}
-#heroCanvas{pointer-events:none}
 .ll{pointer-events:none;overflow:visible}
 .cta{position:absolute;inset:auto;left:50%;top:76.4%;width:auto;height:auto;transform:translateX(-50%)}
 .cta:hover{transform:translateX(-50%) translateY(-2px)}
@@ -56,7 +55,6 @@
 <section class="hero">
   <div class="stage" id="stage">
     <img class="base" src="assets/hero.webp" alt="Because learning is a Journey">
-    <canvas id="heroCanvas" role="img" aria-label="Because learning is a Journey"></canvas>
     <!-- lower-left orbits (missing from the 16:9 PNG) -->
     <svg class="ll" viewBox="0 0 1344 756" fill="none" stroke="rgba(205,195,240,.42)" stroke-width="1"><circle cx="-110" cy="850" r="461"/><circle cx="-110" cy="850" r="390" stroke-dasharray="5 5" stroke-opacity=".7"/><circle cx="298" cy="646" r="6.5" fill="#b9a4f5" stroke="none"/><path d="M120 480V690M108 445h24M120 433v24"/><path d="M455 575h14M462 568v14" stroke-opacity=".6"/></svg>
     <a class="pill cta" href="#plans">Explore options</a>
@@ -202,146 +200,6 @@ place();
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
 document.querySelectorAll('.rv').forEach(e => io.observe(e));
 
-/* ---------- 5. cursor: proximity distortion on the hero picture ----------
-   Same idea as the letter effect you liked, but for a picture:
-   - the hero is painted on a <canvas> (identical pixels to the <img>, so nothing changes at rest)
-   - around the cursor, a soft round patch of the picture is stretched, skewed and dragged sideways,
-     slightly blurred, and split into a pink edge (one side) and a blue edge (other side)
-   - strength is strongest at the cursor and melts to zero at the patch edge (feathered, no hard circle)
-   - the patch follows the cursor with a little lag (that lag drives the skew/drag) and eases away
-     when the cursor leaves
-   - only the small box around the patch is redrawn, and the loop sleeps when nothing moves
-   - draws only, never reads pixels, so it works from a plain folder (file://) */
-(() => {
-  const canvas = $('#heroCanvas'), baseImg = $('.base');
-  if (!canvas || reduceMotion || matchMedia('(hover: none)').matches) return;
-
-  const ctx = canvas.getContext('2d');
-  const pc = document.createElement('canvas'), pctx = pc.getContext('2d');   // the distorted patch
-  const tc = document.createElement('canvas'), tctx = tc.getContext('2d');   // colour-edge helper
-
-  // --- tweakables (screen px unless noted) ---
-  const RADIUS  = 80;   // how far from the cursor the picture reacts
-  const SPLIT   = 3;     // pink/blue edge offset at full strength (the "RGB" amount)
-  const DRAG    = .22;   // how far the picture is dragged sideways by cursor lag
-  const SKEW    = .90;   // degrees of skew per px of lag (max 6)
-  const STRETCH = .010;   // vertical stretch at full strength (.07 = 7%)
-  const BLUR    = 1;     // px of blur at full strength
-  const FOLLOW  = .60;   // how quickly the patch catches the cursor (0..1)
-  const EASE    = .05;   // how quickly the effect fades in / out (0..1)
-  // -------------------------------------------
-
-  let ready = false, scale = 1, R = 150, W = 0, H = 0;
-  let tx = 0, ty = 0, x = 0, y = 0, k = 0, target = 0, running = false, dirty = null;
-
-  function measure() {
-    if (!W) return;
-    scale = W / stage.clientWidth;                  // image pixels per screen pixel
-    R = Math.round(RADIUS * scale);
-    pc.width = pc.height = tc.width = tc.height = R * 2;
-  }
-  function start() {
-    if (!baseImg.naturalWidth) return;
-    W = canvas.width = baseImg.naturalWidth;
-    H = canvas.height = baseImg.naturalHeight;
-    ctx.drawImage(baseImg, 0, 0);
-    baseImg.style.visibility = 'hidden';            // the canvas shows the identical picture now
-    measure();
-    ready = true;
-  }
-  if (baseImg.complete) start(); else baseImg.addEventListener('load', start, { once: true });
-  addEventListener('resize', measure);
-
-  function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
-
-  addEventListener('pointermove', e => {
-    if (!ready || e.pointerType === 'touch') return;
-    const b = stage.getBoundingClientRect();
-    const px = e.clientX - b.left, py = e.clientY - b.top;
-    const inside = px >= 0 && py >= 0 && px <= b.width && py <= b.height;
-    if (inside) {
-      tx = px * scale; ty = py * scale;
-      if (target === 0 && k < .01) { x = tx; y = ty; }   // appear right under the cursor
-    }
-    target = inside ? 1 : 0;
-    wake();
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { target = 0; wake(); });
-
-  // soft falloff: strongest in the middle, ~0 at the edge (like the k*k in the letter version)
-  function falloff(g, ox, oy, r, ctx2) {
-    const gr = ctx2.createRadialGradient(ox, oy, 0, ox, oy, r);
-    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.25, 'rgba(0,0,0,.6)');
-    gr.addColorStop(.5, 'rgba(0,0,0,.25)'); gr.addColorStop(.75, 'rgba(0,0,0,.06)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    return gr;
-  }
-
-  function paint(cx, cy) {
-    const r = R, d = r * 2;
-    const lag = (tx - x) / scale;                                   // screen px the cursor is ahead of the patch
-    const shift = -lag * DRAG * scale * k;                          // drag against the motion
-    const skew = Math.max(-6, Math.min(6, -lag * SKEW)) * k * Math.PI / 180;
-    const sy = 1 + STRETCH * k, sx = 1 + STRETCH * .35 * k;
-    const split = SPLIT * scale * k;
-
-    pctx.setTransform(1, 0, 0, 1, 0, 0);
-    pctx.globalCompositeOperation = 'source-over'; pctx.globalAlpha = 1; pctx.filter = 'none';
-    pctx.clearRect(0, 0, d, d);
-    pctx.translate(r + shift, r);                                   // transform everything about the patch centre
-    pctx.transform(1, 0, Math.tan(skew), 1, 0, 0);
-    pctx.scale(sx, sy);
-    pctx.translate(-r, -r);
-
-    // coloured edges: silhouette of the picture tinted pink / blue, nudged left and right
-    const tinted = (color, dx, alpha) => {
-      tctx.globalCompositeOperation = 'source-over';
-      tctx.clearRect(0, 0, d, d);
-      tctx.drawImage(baseImg, cx - r, cy - r, d, d, 0, 0, d, d);
-      tctx.globalCompositeOperation = 'source-in';
-      tctx.fillStyle = color; tctx.fillRect(0, 0, d, d);
-      pctx.globalAlpha = alpha; pctx.drawImage(tc, dx, 0);
-    };
-    if (split > .2) { tinted('rgb(255,90,170)', split, .75); tinted('rgb(90,200,255)', -split, .65); }
-
-    // the picture itself, a touch blurred
-    pctx.globalAlpha = 1;
-    pctx.filter = `blur(${(BLUR * scale * k).toFixed(2)}px)`;
-    pctx.drawImage(baseImg, cx - r, cy - r, d, d, 0, 0, d, d);
-    pctx.filter = 'none';
-
-    // feather the patch edge
-    pctx.setTransform(1, 0, 0, 1, 0, 0);
-    pctx.globalCompositeOperation = 'destination-in';
-    pctx.fillStyle = falloff(null, r, r, r, pctx); pctx.fillRect(0, 0, d, d);
-
-    // swap it in: erase the original under the patch with the same feather, then lay the patch down
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.globalAlpha = k; ctx.fillStyle = falloff(null, cx, cy, r, ctx);
-    ctx.fillRect(cx - r, cy - r, d, d);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(pc, 0, 0, d, d, cx - r, cy - r, d, d);
-    ctx.globalAlpha = 1;
-  }
-
-  function frame() {
-    x += (tx - x) * FOLLOW; y += (ty - y) * FOLLOW;
-    k += (target - k) * EASE;
-    const lagging = Math.abs(tx - x) > .3 || Math.abs(ty - y) > .3 || Math.abs(target - k) > .004;
-    if (!lagging) k = target;
-
-    const cx = Math.round(x), cy = Math.round(y), pad = 3;
-    const now = { x0: cx - R - pad, y0: cy - R - pad, x1: cx + R + pad, y1: cy + R + pad };
-    const box = dirty ? { x0: Math.min(dirty.x0, now.x0), y0: Math.min(dirty.y0, now.y0), x1: Math.max(dirty.x1, now.x1), y1: Math.max(dirty.y1, now.y1) } : now;
-    const bx = Math.max(0, box.x0), by = Math.max(0, box.y0), bw = Math.min(W, box.x1) - bx, bh = Math.min(H, box.y1) - by;
-    if (bw > 0 && bh > 0) {
-      ctx.clearRect(bx, by, bw, bh);
-      ctx.drawImage(baseImg, bx, by, bw, bh, bx, by, bw, bh);
-      if (k > .003) { ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip(); paint(cx, cy); ctx.restore(); }
-    }
-    dirty = k > .003 ? now : null;
-    if (lagging) requestAnimationFrame(frame); else running = false;
-  }
-})();
 </script>
 </body>
 </html>
