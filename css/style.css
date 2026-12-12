@@ -423,6 +423,7 @@ a.pill { color: #fff; }                                   /* links styled as pil
 body:has(#viewer:not([hidden])) .neb,
 body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .course:has(#viewer:not([hidden])) { max-width: 1020px; }
+.course { overflow-x: visible; }                         /* lets the island's soft shadow fade out instead of being clipped */
 
 /* canvas: glows are sized in % of the island's height, so there are no tiles and no seams */
 .island {
@@ -490,7 +491,7 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .prose .tw { overflow-x: auto; margin: 20px 0; border-radius: 24px; border: 1px solid var(--glass-bd); background: rgba(255,255,255,.03); }
 .prose .tw table { margin: 0; border: 0; border-radius: 0; background: none; min-width: 580px; font-size: 16.5px; }
 .prose th, .prose td { padding: 15px 20px; line-height: 1.55; }
-.prose th { font-size: 15px; font-weight: 700; letter-spacing: .14em; }      /* caps + colour come from section 10 */
+.prose th { font-size: 15px; font-weight: 700; letter-spacing: .14em; white-space: nowrap; background: rgba(255,255,255,.075); }      /* caps + colour come from section 10 */
 .prose td { vertical-align: top; color: rgba(240,234,255,.92); transition: background .8s ease; }
 .prose tr > th:first-child { white-space: nowrap; }
 .prose tr:last-child > * { border-bottom: 0; }
@@ -499,6 +500,9 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .prose .tn td:first-child { color: #fff; font-weight: 600; }                   /* "use it for" column stands out */
 .prose .sig td:last-child { font-style: italic; color: #eadcff; }              /* signal words in italics */
 .prose .fix td:first-child { font-style: italic; color: rgba(240,200,244,.65); text-decoration: line-through; text-decoration-color: rgba(240,166,228,.6); }   /* the wrong sentence */
+
+/* .sh = a column whose content is short (added automatically): it hugs its text, the wordy columns get the room */
+.prose td.sh, .prose th.sh { width: 1%; white-space: nowrap; }
 
 /* four tense families (all blue / purple / pink) */
 .g-s  { --gc: #c9b6f7; }   /* Simple: lavender */
@@ -527,6 +531,7 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .prose .tn h3 { margin: 8px 0 6px; font-size: 2.5rem; }
 .prose .tn .fm { border-color: color-mix(in srgb, var(--gc) 40%, transparent); background: rgba(0,0,0,.2); }
 .prose .tn .fm small, .prose .tn th { color: var(--gc); }
+.prose .tn th { background: color-mix(in srgb, var(--gc) 18%, rgba(22,9,44,.85)); }   /* header row clearly lighter than the card */
 .prose .tn .tw { border: 0; background: rgba(0,0,0,.16); }
 .prose .tn .tm i { background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 55%, transparent), var(--gc)); box-shadow: 0 0 14px var(--gc); }
 
