@@ -7,18 +7,18 @@
 <title>IELTS Journey</title>
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c0617;--lav:#c9b6f7;--pink:#f0a6e4;--line:rgba(205,195,240,.4)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{background:var(--bg);color:#e9e2fa;font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
-main{position:relative;overflow:hidden}
+main{position:relative;overflow-x:clip}
 /* grain: static, fine */
-body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:-120px 0;z-index:60;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* background layer (parallax) */
-.bgw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.bg{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform}
+.bgw{position:absolute;left:0;right:0;bottom:0;top:-140px;overflow:hidden;pointer-events:none;z-index:0}
+.bg{position:absolute;left:0;right:0;top:140px;height:calc(100% - 140px);will-change:transform}
 .nebw{position:absolute;left:0;top:0;width:100%;height:max(100svh,56.25vw)}
 .neb{position:absolute;inset:-16%;background:center/cover no-repeat;will-change:transform}
 .neb-a{background-image:url(assets/neb_a.webp);animation:nA 13s ease-in-out infinite}
@@ -30,7 +30,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .sp{position:absolute;background:#fff;width:var(--s);height:var(--s);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:tw var(--t) ease-in-out var(--dl) infinite}
 @keyframes tw{0%,100%{opacity:0;transform:translateY(0) scale(.5)}50%{opacity:.85;transform:translateY(-10px) scale(1) rotate(20deg)}}
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:40;transition:.4s}
+header{position:fixed;top:-90px;left:0;right:0;padding-top:90px;z-index:40;transition:.4s}
 header.s{background:rgba(12,6,23,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .nav{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:14px 28px;padding-top:calc(14px + env(safe-area-inset-top,0px));border-bottom:1px solid rgba(255,255,255,.16)}
 .logo{display:block;width:168px;height:58px;overflow:hidden}
@@ -46,9 +46,9 @@ nav a:hover{opacity:1;color:var(--pink)}
 .stage>*{position:absolute;inset:0;width:100%;height:100%}
 #heroCanvas{pointer-events:none}
 .ll{pointer-events:none;overflow:visible}
-.cta{position:absolute;inset:auto;left:50%;top:76.4%;width:auto;height:auto;transform:translateX(-50%);font-size:17px;color:#fff;text-decoration:none;padding:14px 36px}
+.cta{position:absolute;inset:auto;left:50%;top:76.4%;width:auto;height:auto;transform:translateX(-50%);font-size:17px;font-weight:700;color:#fff;text-decoration:none;padding:14px 36px}
 .cta:hover{transform:translateX(-50%) translateY(-2px)}
-@media (max-aspect-ratio:1/1){.stage{width:120vw;margin-left:-10vw}.cta{top:84%;left:50%}}
+@media (max-aspect-ratio:1/1){.stage{width:135vw;margin-left:-17.5vw}.cta{top:84%;left:50%}}
 /* spine: the journey line */
 .spine{position:absolute;left:50%;width:1px;z-index:1;background:linear-gradient(var(--line),rgba(205,195,240,.12));pointer-events:none}
 .spine i{position:absolute;left:0;top:0;width:1px;height:0;background:linear-gradient(#f0a6e4,#c9b6f7);box-shadow:0 0 10px #f0a6e4}
@@ -81,11 +81,11 @@ footer a{color:#fff;text-decoration:none;font-size:15px}
 footer small{display:block;margin-top:60px;opacity:.45;font-size:12px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .8s cubic-bezier(.2,.7,.2,1),border-color .7s ease,box-shadow .8s ease,background .7s ease}
 .rv.in{opacity:1;transform:none}
-@media (max-width:860px){nav a:not(.pill){display:none}.g3,.g4{grid-template-columns:1fr}.logo{width:140px;height:48px}.logo img{width:166px;margin:-23px 0 0 -13px}
+@media (max-width:860px){nav a:not(.pill){display:none}.g3,.g4{grid-template-columns:1fr}.logo{width:112px;height:38px}.logo img{width:133px;margin:-18px 0 0 -10px}
   body{font-size:15px}
-  .nav{padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
-  .pill{padding:9px 20px;font-size:14px}
-  .cta{font-size:15px;padding:12px 30px}
+  .nav{padding:6px 18px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+  .pill{padding:7px 16px;font-size:13px}
+  .cta{font-size:16px;padding:9px 26px}
   .sec{padding:80px 20px 30px}
   h2{font-size:clamp(1.9rem,8.4vw,2.5rem)}
   .sub{margin-bottom:38px;font-size:14.5px}
@@ -96,6 +96,10 @@ footer small{display:block;margin-top:60px;opacity:.45;font-size:12px}
   .price{font-size:2.3rem}
   .num{font-size:2.5rem}
   footer{padding:90px 20px 50px}
+  /* plans: swipe sideways, middle card centred first */
+  #plans .g3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:24px 11vw 44px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #plans .g3::-webkit-scrollbar{display:none}
+  #plans .g3>.card{flex:0 0 78vw;scroll-snap-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .top-detail {
@@ -257,7 +261,7 @@ function sync() {
 function place() {
   const r = stage.getBoundingClientRect(), m = main.getBoundingClientRect();
   spineTop = r.top - m.top + r.height * .956;
-  spineH = $('#contact').offsetTop - spineTop - 20;
+  spineH = $('#how .grid').getBoundingClientRect().bottom - m.top - spineTop;
   spine.style.top = spineTop + 'px';
   spine.style.height = spineH + 'px';
   sync();
@@ -269,7 +273,15 @@ addEventListener('scroll', () => {
 }, { passive: true });
 addEventListener('resize', place);
 addEventListener('load', place);
+if (document.fonts) document.fonts.ready.then(place);
 place();
+/* phones: start the plans swiper on the middle card */
+(() => {
+  const g = $('#plans .grid');
+  if (!matchMedia('(max-width:860px)').matches) return;
+  const centre = () => { const c = g.children[1]; g.scrollLeft = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2; };
+  centre(); addEventListener('load', centre);
+})();
 
 /* ---------- 4. fade-in cards ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
