@@ -82,8 +82,35 @@ footer small{display:block;margin-top:60px;opacity:.45;font-size:12px}
 .rv.in{opacity:1;transform:none}
 @media (max-width:860px){nav a:not(.pill){display:none}.g3,.g4{grid-template-columns:1fr}.logo{width:140px;height:48px}.logo img{width:166px;margin:-23px 0 0 -13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.top-detail {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 100%;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+  }
+.sp-still{
+  position:absolute;
+  background:#fff;
+  width:var(--s);
+  height:var(--s);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  opacity:0;
+  pointer-events:none;
+  animation:fadeStill var(--t) ease-in-out var(--dl) infinite;
+}
+@keyframes fadeStill{
+  0%,100%{opacity:0}
+  50%{opacity:.85}
+}
 </style>
 </head>
+
+<img src="assets/top-details.webp" alt="" class="top-detail" />
+
 <body>
 
 <header id="hd"><div class="nav">
@@ -93,6 +120,12 @@ footer small{display:block;margin-top:60px;opacity:.45;font-size:12px}
 
 <main id="top">
 <div class="bgw"><div class="bg" id="bg">
+<i class="sp-still" style="left:12%;top:18%;--s:5px;--t:6s;--dl:-1s"></i>
+<i class="sp-still" style="left:28%;top:42%;--s:4px;--t:8s;--dl:-3s"></i>
+<i class="sp-still" style="left:54%;top:24%;--s:6px;--t:7s;--dl:-2s"></i>
+<i class="sp-still" style="left:73%;top:61%;--s:4px;--t:9s;--dl:-5s"></i>
+<i class="sp-still" style="left:84%;top:31%;--s:5px;--t:5s;--dl:-4s"></i>
+<i class="sp-still" style="left:38%;top:76%;--s:4px;--t:7s;--dl:-6s"></i>
   <div class="nebw"><div class="neb neb-a"></div><div class="neb neb-b"></div></div>
   <div class="b" style="left:58vw;top:150vh;width:56vw;height:38vh;rotate:-12deg;background:radial-gradient(closest-side,rgba(172,124,238,.5),transparent);--d:36s"></div>
   <div class="b" style="left:-18vw;top:235vh;width:58vw;height:40vh;rotate:14deg;background:radial-gradient(closest-side,rgba(218,112,212,.42),transparent);--d:31s"></div>
