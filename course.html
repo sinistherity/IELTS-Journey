@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0617">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<title>Your course | IELTS Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-ambient>
+
+<header id="hd"><div class="nav">
+  <a class="logo" href="course.html"><img src="assets/logo.png" alt="IELTS Journey"></a>
+  <nav><button class="pill" id="logout" type="button">Log out</button></nav>
+</div></header>
+
+<!-- stays hidden until js/course.js confirms you are logged in -->
+<main class="course" hidden>
+
+  <!-- VIEW 1: the course index -->
+  <section id="index">
+    <span class="eye">Your course</span>
+    <h1>Your <em>journey</em></h1>
+    <p class="sub">Follow the days in order, or jump around. The "Day" tags are just a suggestion.</p>
+    <div id="modules"></div>
+  </section>
+
+  <!-- VIEW 2: one lesson -->
+  <section id="viewer" hidden>
+    <div class="vbar">
+      <a class="pill" href="#">← Back to course</a>
+      <span class="chip" id="vday"></span>
+    </div>
+    <h1 id="vtitle"></h1>
+    <article class="prose" id="vbody"></article>
+    <div class="vnav">
+      <a class="pill" id="prev" href="#">← Previous</a>
+      <a class="pill" id="next" href="#">Next →</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/course.js"></script>
+</body>
+</html>
