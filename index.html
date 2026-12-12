@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0617">
 <title>IELTS Journey</title>
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +11,7 @@
 <style>
 :root{--bg:#0c0617;--lav:#c9b6f7;--pink:#f0a6e4;--line:rgba(205,195,240,.4)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{background:var(--bg);color:#e9e2fa;font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
 main{position:relative;overflow:hidden}
 /* grain: static, fine */
@@ -31,7 +32,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 /* nav */
 header{position:fixed;top:0;left:0;right:0;z-index:40;transition:.4s}
 header.s{background:rgba(12,6,23,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.nav{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:14px 28px;border-bottom:1px solid rgba(255,255,255,.16)}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:14px 28px;padding-top:calc(14px + env(safe-area-inset-top,0px));border-bottom:1px solid rgba(255,255,255,.16)}
 .logo{display:block;width:168px;height:58px;overflow:hidden}
 .logo img{width:200px;margin:-28px 0 0 -16px;display:block}
 nav{display:flex;align-items:center;gap:38px}
@@ -47,7 +48,7 @@ nav a:hover{opacity:1;color:var(--pink)}
 .ll{pointer-events:none;overflow:visible}
 .cta{position:absolute;inset:auto;left:50%;top:76.4%;width:auto;height:auto;transform:translateX(-50%);font-size:17px;color:#fff;text-decoration:none;padding:14px 36px}
 .cta:hover{transform:translateX(-50%) translateY(-2px)}
-@media (max-aspect-ratio:1/1){.stage{width:150vw;margin-left:-25vw}.cta{top:84%;left:50%}}
+@media (max-aspect-ratio:1/1){.stage{width:120vw;margin-left:-10vw}.cta{top:84%;left:50%}}
 /* spine: the journey line */
 .spine{position:absolute;left:50%;width:1px;z-index:1;background:linear-gradient(var(--line),rgba(205,195,240,.12));pointer-events:none}
 .spine i{position:absolute;left:0;top:0;width:1px;height:0;background:linear-gradient(#f0a6e4,#c9b6f7);box-shadow:0 0 10px #f0a6e4}
@@ -80,7 +81,22 @@ footer a{color:#fff;text-decoration:none;font-size:15px}
 footer small{display:block;margin-top:60px;opacity:.45;font-size:12px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .8s cubic-bezier(.2,.7,.2,1),border-color .7s ease,box-shadow .8s ease,background .7s ease}
 .rv.in{opacity:1;transform:none}
-@media (max-width:860px){nav a:not(.pill){display:none}.g3,.g4{grid-template-columns:1fr}.logo{width:140px;height:48px}.logo img{width:166px;margin:-23px 0 0 -13px}}
+@media (max-width:860px){nav a:not(.pill){display:none}.g3,.g4{grid-template-columns:1fr}.logo{width:140px;height:48px}.logo img{width:166px;margin:-23px 0 0 -13px}
+  body{font-size:15px}
+  .nav{padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .pill{padding:9px 20px;font-size:14px}
+  .cta{font-size:15px;padding:12px 30px}
+  .sec{padding:80px 20px 30px}
+  h2{font-size:clamp(1.9rem,8.4vw,2.5rem)}
+  .sub{margin-bottom:38px;font-size:14.5px}
+  .grid{gap:16px}
+  .card{padding:26px 22px;border-radius:26px}
+  .card h3{font-size:1.6rem}
+  .card .pill{font-size:14px}
+  .price{font-size:2.3rem}
+  .num{font-size:2.5rem}
+  footer{padding:90px 20px 50px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .top-detail {
     position: absolute;
