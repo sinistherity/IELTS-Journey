@@ -264,12 +264,8 @@ select option { background: #1b1030; }
 
 /* lesson text */
 .prose { max-width: 720px; font-size: 17px; line-height: 1.75; }
-.prose h2 {
-  margin: 2.3em 0 .45em; padding-top: 24px;
-  font-size: clamp(2.4rem,6.4vw,3.3rem);
-  border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.45),transparent 75%) 1;
-}
-.prose h3 { margin: 1.7em 0 .45em; font-size: 2.1rem; color: #fff; }
+.prose h2 { font-size: clamp(1.9rem,4vw,2.6rem); margin: 2.2em 0 .5em; }
+.prose h3 { margin: 1.8em 0 .4em; }
 .prose p  { margin: 0 0 1.1em; color: rgba(233,226,250,.84); }
 .prose strong { color: #fff; font-weight: 600; }
 .prose ul, .prose ol { margin: 0 0 1.3em; padding: 0; list-style: none; }
@@ -279,7 +275,7 @@ select option { background: #1b1030; }
 .prose blockquote { margin: 1.6em 0; padding: 4px 0 4px 22px; border-left: 1px solid var(--lav); font: italic 500 1.4rem/1.4 var(--serif); color: #f3e8ff; }
 .prose table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 1.6em 0; font-size: 15px; overflow: hidden; border: 1px solid var(--glass-bd); border-radius: 20px; background: var(--glass); }
 .prose th, .prose td { padding: 12px 18px; text-align: left; border-bottom: 1px solid rgba(220,210,255,.1); }
-.prose th { font-size: 14.5px; letter-spacing: .12em; }
+.prose th { font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--lav); background: rgba(255,255,255,.04); }
 .prose tr:last-child td { border-bottom: 0; }
 
 /* a vocabulary word that links to its translation */
@@ -418,28 +414,32 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
 }
 
 /* 16. LESSON PAGES ---------------------------------------------------------
-   The lesson sits on an "island": a calm dark-blue-to-plum panel. The nebula stays
-   visible on the sides but is frozen (sparkles still drift). */
+   The lesson sits on an "island": deep plum-purple with big soft glows.
+   The nebula stays visible on the sides but frozen (sparkles still drift). */
 
-[hidden] { display: none !important; }            /* so hidden buttons really hide */
+[hidden] { display: none !important; }
+a.pill { color: #fff; }                                   /* links styled as pills were browser-blue */
 
 body:has(#viewer:not([hidden])) .neb,
 body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .course:has(#viewer:not([hidden])) { max-width: 1020px; }
 
+/* canvas: glows are sized in % of the island's height, so there are no tiles and no seams */
 .island {
   padding: 46px 56px 48px; border-radius: 36px;
-  /* purple base, with big soft glows (plum / violet / blue) that repeat down the page every 2000px */
-  background-color: #1f1042;
+  background-color: #1b0b34;
   background-image:
-    radial-gradient(ellipse 62% 360px at 96% 380px,  rgba(150,90,235,.42), transparent),
-    radial-gradient(ellipse 58% 400px at 0%  980px,  rgba(70,95,210,.36),  transparent),
-    radial-gradient(ellipse 62% 380px at 100% 1560px, rgba(200,85,190,.30), transparent),
-    radial-gradient(ellipse 55% 300px at 10% 1850px, rgba(110,70,210,.30), transparent);
-  background-size: 100% 2000px; background-repeat: repeat-y;
+    radial-gradient(ellipse 70% 9%  at 100% 6%,  rgba(140,80,220,.36), transparent),
+    radial-gradient(ellipse 60% 10% at 0%   24%, rgba(115,70,205,.28), transparent),
+    radial-gradient(ellipse 70% 10% at 100% 44%, rgba(190,80,180,.24), transparent),
+    radial-gradient(ellipse 60% 10% at 0%   64%, rgba(125,75,215,.28), transparent),
+    radial-gradient(ellipse 70% 10% at 100% 84%, rgba(170,80,200,.26), transparent),
+    linear-gradient(180deg, #1d0e3d, #230d39 50%, #1b0b34);
   border: 1px solid rgba(220,210,255,.12);
-  box-shadow: 0 0 140px 30px rgba(12,4,32,.45);          /* soft, wide, no hard edge */
+  box-shadow: 0 0 70px rgba(8,3,24,.4), 0 0 180px rgba(8,3,24,.3);   /* pure blur, no spread */
 }
+
+/* title block (built by js/course.js) */
 .vh { position: relative; isolation: isolate; text-align: center; padding: 6px 0 10px; }
 .vh .orbit { position: absolute; left: 50%; top: 52%; width: 640px; max-width: 140%; height: auto; transform: translate(-50%,-50%); z-index: -1; }
 .veye { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 0; font: 500 13px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--lav); }
@@ -450,48 +450,66 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
   background: linear-gradient(90deg,#f6eaff,#f4a9e6); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 26px rgba(240,166,228,.4));
 }
-.vnav { margin-top: 56px; }
+
+/* end of lesson: encouragement + the Practice button */
+.vend { margin-top: 56px; padding-top: 40px; text-align: center; border-top: 1px solid; border-image: linear-gradient(90deg,transparent,rgba(201,182,247,.45),transparent) 1; }
+.vend-t { margin: 0; padding: .1em .2em; font: 400 clamp(3rem,9vw,4.6rem)/1.1 "Great Vibes", cursive; background: linear-gradient(90deg,#f6eaff,#f4a9e6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vend-s { margin: 6px auto 26px; max-width: 460px; opacity: .8; }
+.pill.big { font-size: 20px; font-weight: 700; padding: 16px 56px; box-shadow: 0 0 34px var(--glow-pink); }
+.pill[aria-disabled] { cursor: default; }
+.vend small { display: block; margin-top: 14px; opacity: .55; font-size: 13px; }
 
 /* reading column */
 .prose { max-width: 800px; margin: 0 auto; font-size: 18.5px; line-height: 1.85; }
-.prose p  { margin: 0 0 1.2em; color: rgba(240,234,255,.92); }
+.prose p  { margin: 0 0 1.1em; color: rgba(240,234,255,.92); }
 .prose li { color: rgba(240,234,255,.92); }
 .prose strong { color: #fff; font-weight: 700; }
+.prose em { font-style: italic; color: #eadcff; }
+.prose h2 em, .prose h3 em { color: transparent; }        /* keep the gradient italic in headings */
 .prose small.muted { font-size: 15px; }
-.prose .lead { max-width: 640px; margin: 0 auto 1.6em; text-align: center; font: italic 500 clamp(1.4rem,4vw,1.8rem)/1.4 var(--serif); color: #f3e8ff; }
+.prose .lead { max-width: 640px; margin: 0 auto 1.4em; text-align: center; font: italic 500 clamp(1.4rem,4vw,1.8rem)/1.4 var(--serif); color: #f3e8ff; }
 .prose .callout p.chips, .prose .chips { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 0; }
 .prose .chip { font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 16px; border-radius: 10px; }
 
-/* headings: serif, heavier; chapters numbered with a fading rule */
-.prose h2, .prose h3 { font-weight: 600; }
-.prose h2 { margin: 3.4em 0 .5em; padding-top: 30px;
-  font-size: clamp(2.4rem,6.4vw,3.3rem);
-  border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.5),transparent 75%) 1;
+/* headings (spacing in px, so big headings don't create huge gaps) */
+.prose h2 {
+  margin: 48px 0 12px; padding-top: 22px; font-weight: 600;
+  font-size: clamp(2.1rem,5.4vw,2.8rem);
+  border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.45),transparent 75%) 1;
 }
-.prose h3 { margin: 2.2em 0 .5em; font-size: 2.1rem; color: #fff; }
+.prose h3 { margin: 32px 0 10px; font-size: 2rem; font-weight: 600; color: #fff; }
 
-/* pills: pink = helper, blue = verb form (matches the design reference) */
+/* pills: violet-pink = helper, blue = verb form */
 .prose .ax, .prose .vb { display: inline-block; padding: 3px 12px; border-radius: 10px; font: 600 .86em var(--sans); white-space: nowrap; }
 .prose .ax { color: #f0b8f4; background: rgba(190,115,230,.22); }
 .prose .vb { color: #b9d4ff; background: rgba(88,132,186,.3); }
 .prose .fm .ax, .prose .fm .vb { font-size: .72em; }
-.prose mark { background: none; color: #ffdff8; font-weight: 700; text-decoration: none; }
+.prose mark { background: none; color: #ffdff8; font-weight: 700; }
 
 /* tables */
-.prose .tw { overflow-x: auto; margin: 1.4em 0; border-radius: 24px; border: 1px solid var(--glass-bd); background: rgba(255,255,255,.03); }
+.prose .tw { overflow-x: auto; margin: 20px 0; border-radius: 24px; border: 1px solid var(--glass-bd); background: rgba(255,255,255,.03); }
 .prose .tw table { margin: 0; border: 0; border-radius: 0; background: none; min-width: 580px; font-size: 16.5px; }
 .prose th, .prose td { padding: 15px 20px; line-height: 1.55; }
-.prose th { font-size: 12px; }
-.prose td { vertical-align: top; color: rgba(240,234,255,.92); }
+.prose th { font-size: 15px; font-weight: 700; letter-spacing: .14em; }      /* caps + colour come from section 10 */
+.prose td { vertical-align: top; color: rgba(240,234,255,.92); transition: background .8s ease; }
 .prose tr > th:first-child { white-space: nowrap; }
 .prose tr:last-child > * { border-bottom: 0; }
-.prose tr:hover > td { background: rgba(255,255,255,.035); }
+.prose tr:hover > td { background: rgba(255,255,255,.03); }
 .prose td.g-s, .prose td.g-c, .prose td.g-p, .prose td.g-pc, .prose td.g-s strong, .prose td.g-c strong, .prose td.g-p strong, .prose td.g-pc strong { color: var(--gc); font-weight: 700; }
-.g-s { --gc: #c9b6f7; }  .g-c { --gc: #f0a6e4; }  .g-p { --gc: #ffc7a1; }  .g-pc { --gc: #9cc0ff; }
+.prose .tn td:first-child { color: #fff; font-weight: 600; }                   /* "use it for" column stands out */
+.prose .sig td:last-child { font-style: italic; color: #eadcff; }              /* signal words in italics */
+.prose .fix td:first-child { font-style: italic; color: rgba(240,200,244,.65); text-decoration: line-through; text-decoration-color: rgba(240,166,228,.6); }   /* the wrong sentence */
 
-/* THE MAP: boxed grid, centred pills, axis labels */
-.prose .mapw { margin: 1.6em 0; }
+/* four tense families (all blue / purple / pink) */
+.g-s  { --gc: #c9b6f7; }   /* Simple: lavender */
+.g-c  { --gc: #f0a6e4; }   /* Continuous: pink */
+.g-p  { --gc: #a99bff; }   /* Perfect: periwinkle */
+.g-pc { --gc: #8fb8ff; }   /* Perfect Continuous: soft blue */
+
+/* THE MAP */
+.prose .mapw { margin: 20px 0; }
 .prose .lblx { display: flex; justify-content: space-between; gap: 14px; margin: 0 8px 10px; font: 600 12.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(233,226,250,.7); }
+.prose .mapw .tw { margin: 0; }
 .prose .map table { min-width: 660px; }
 .prose .map th, .prose .map td { text-align: center; vertical-align: middle; padding: 18px 12px; border-right: 1px solid rgba(220,210,255,.1); }
 .prose .map tr > *:last-child { border-right: 0; }
@@ -499,26 +517,26 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .prose .map tr:first-child th { background: rgba(255,255,255,.05); }
 .prose .map.ex td { text-align: left; vertical-align: top; font-size: 16px; padding: 16px 18px; }
 
-/* one tense = one card, tinted with its family colour */
+/* one tense = one card in its family colour */
 .prose .tn {
-  position: relative; margin: 1.8em 0; padding: 30px 28px 14px; border-radius: 30px;
+  position: relative; margin: 26px 0; padding: 28px 28px 12px; border-radius: 30px;
   border: 1px solid color-mix(in srgb, var(--gc) 38%, transparent);
   background: linear-gradient(170deg, color-mix(in srgb, var(--gc) 10%, transparent), rgba(255,255,255,.02) 60%);
 }
 .prose .tn::before { content: attr(data-g); display: inline-block; padding: 4px 14px; border-radius: 99px; font: 700 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #1a0b2b; background: var(--gc); }
-.prose .tn h3 { margin: .25em 0 .3em; font-size: 2.6rem; }
+.prose .tn h3 { margin: 8px 0 6px; font-size: 2.5rem; }
 .prose .tn .fm { border-color: color-mix(in srgb, var(--gc) 40%, transparent); background: rgba(0,0,0,.2); }
 .prose .tn .fm small, .prose .tn th { color: var(--gc); }
 .prose .tn .tw { border: 0; background: rgba(0,0,0,.16); }
 .prose .tn .tm i { background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 55%, transparent), var(--gc)); box-shadow: 0 0 14px var(--gc); }
 
-.prose .fm { margin: 1.3em 0; padding: 18px 26px; border-radius: 22px; border: 1px solid var(--glass-bd); background: linear-gradient(160deg,rgba(201,182,247,.12),rgba(240,166,228,.05)); }
+.prose .fm { margin: 18px 0; padding: 18px 26px; border-radius: 22px; border: 1px solid var(--glass-bd); background: linear-gradient(160deg,rgba(201,182,247,.12),rgba(240,166,228,.05)); }
 .prose .fm small { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--lav); }
 .prose .fm b { display: block; font: italic 500 clamp(1.3rem,4.2vw,1.75rem)/1.6 var(--serif); color: #f3e8ff; }
 
 /* TIME-MAP  <div class="tm" style="--a:22%;--b:22%;--c:38%"><b></b><s class="p">past</s><s class="f">future</s><i></i><u></u></div>
-   a,b = start/end of the action (equal = one moment) · c = second point (optional) · NOW is the white tick at 50% */
-.tm { position: relative; height: 72px; margin: 28px 6px 14px; }
+   a,b = start/end of the action (equal = one moment) · c = second point (optional) · NOW = white tick at 50% */
+.tm { position: relative; height: 72px; margin: 28px 6px 12px; }
 .tm::before { content: ""; position: absolute; left: 0; right: 0; top: 29px; height: 10px; border-radius: 10px; background: linear-gradient(90deg,rgba(201,182,247,.16),rgba(201,182,247,.5) 50%,rgba(201,182,247,.16)); }
 .tm b { position: absolute; z-index: 2; left: 50%; top: 18px; width: 4px; height: 32px; margin-left: -2px; border-radius: 4px; background: #fff; box-shadow: 0 0 12px rgba(255,255,255,.7); }
 .tm b::after { content: "now"; position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font: 700 13px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #fff; }
@@ -527,28 +545,29 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .tm i { position: absolute; top: 25px; left: var(--a); width: calc(var(--b) - var(--a)); min-width: 18px; height: 18px; border-radius: 99px; background: linear-gradient(90deg,var(--lav),var(--pink)); box-shadow: 0 0 14px var(--pink); }
 .tm u { position: absolute; z-index: 1; top: 23px; left: var(--c); width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 3px solid #fff; background: #140a26; box-shadow: 0 0 12px rgba(255,255,255,.5); }
 
-/* callouts */
-.prose .callout { margin: 1.6em 0; padding: 24px 28px 24px 66px; border-radius: 26px; }
+/* callouts. .warn = the soft-yellow one, only for traps/warnings that fit no other category */
+.prose .callout { margin: 24px 0; padding: 24px 28px 24px 66px; border-radius: 26px; }
 .prose .callout::before { left: 28px; top: 29px; width: 20px; height: 20px; }
 .prose .callout p { margin: 0; color: #f1eaff; }
 .prose .callout.big { padding: 30px 34px; }
 .prose .callout.big::before { display: none; }
-.prose .callout h3 { margin: 0 0 .3em; font-size: 2.1rem; }
+.prose .callout h3 { margin: 0 0 6px; font-size: 2.1rem; }
+.prose .callout.warn { border-color: rgba(255,217,160,.45); background: linear-gradient(160deg,rgba(255,217,160,.10),rgba(255,217,160,.03)); }
+.prose .callout.warn::before { background: #ffd9a0; }
+.prose .callout.warn strong { color: #ffe6bf; }
 
 /* duel cards */
-.prose .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.6em 0; }
+.prose .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
 .prose .vs > div { padding: 24px 26px; border-radius: 26px; border: 1px solid var(--glass-bd); background: var(--glass); }
 .prose .vs > div:last-child { border-color: rgba(240,166,228,.4); background: linear-gradient(160deg,rgba(214,130,222,.14),rgba(130,100,230,.06)); }
 .prose .vs h4 { margin: 0 0 10px; font: 600 1.7rem var(--serif); color: #fff; }
 .prose .vs p { margin: 0 0 .7em; font-size: 17px; }
 
-/* exercises */
-
 @media (max-width: 860px) {
   .island { padding: 30px 18px 32px; border-radius: 28px; }
   .prose { font-size: 17px; }
   .prose .vs { grid-template-columns: 1fr; }
-  .prose .tn { padding: 24px 16px 8px; border-radius: 26px; }
+  .prose .tn { padding: 22px 16px 8px; border-radius: 26px; }
   .prose .tn h3 { font-size: 2.1rem; }
   .prose th, .prose td { padding: 12px 14px; }
   .prose .callout { padding: 22px 20px 22px 54px; }
@@ -556,4 +575,5 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
   .prose .callout::before { left: 20px; }
   .prose .lblx { font-size: 11px; letter-spacing: .14em; }
   .veye { font-size: 11px; letter-spacing: .18em; gap: 10px; }
+  .pill.big { font-size: 18px; padding: 14px 44px; }
 }
