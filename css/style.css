@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 /* ==========================================================================
    IELTS Journey: unified stylesheet
    Extracted from the index page. Every page links this file.
@@ -415,59 +414,65 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
 }
 
 /* 16. LESSON PAGES ---------------------------------------------------------
-   Calm dark canvas (no nebula behind text), big readable type, and four
-   colour families so the four shapes are recognisable at a glance:
-   Simple = lavender · Continuous = pink · Perfect = peach · Perfect Continuous = mint */
+   The lesson sits on an "island": a calm dark-blue-to-plum panel. The nebula stays
+   visible on the sides but is frozen (sparkles still drift). */
 
-/* canvas: when a lesson is on screen, swap the nebula for a still, quiet glow */
-body:has(.prose) { background: radial-gradient(900px 520px at 50% -8%, rgba(110,70,190,.22), transparent 70%), #09040f; }
-body:has(.prose) .ambient { display: none; }
-.page.narrow:has(.prose) { max-width: 920px; }
+[hidden] { display: none !important; }            /* so hidden buttons really hide */
 
-.g-s  { --gc: #c9b6f7; }
-.g-c  { --gc: #f0a6e4; }
-.g-p  { --gc: #ffc7a1; }
-.g-pc { --gc: #9fe3c4; }
+body:has(#viewer:not([hidden])) .neb,
+body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
+.course:has(#viewer:not([hidden])) { max-width: 1020px; }
 
-/* reading column: centred, bigger, airier */
+.island {
+  padding: 46px 56px 48px; border-radius: 36px;
+  background: linear-gradient(165deg, rgba(12,12,42,.95), rgba(24,10,40,.95) 55%, rgba(34,10,40,.95));
+  border: 1px solid rgba(220,210,255,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 40px 90px -30px rgba(0,0,0,.7);
+}
+.vh { position: relative; isolation: isolate; text-align: center; padding: 6px 0 10px; }
+.vh .orbit { position: absolute; left: 50%; top: 52%; width: 640px; max-width: 140%; height: auto; transform: translate(-50%,-50%); z-index: -1; }
+.veye { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 0; font: 500 13px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--lav); }
+.veye::before, .veye::after { content: ""; width: 14px; height: 14px; background: var(--lav); clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
+.island h1 {
+  margin: .05em 0 .1em; padding: .08em .2em;
+  font: 400 clamp(5rem,20vw,9rem)/1 "Great Vibes", cursive;
+  background: linear-gradient(90deg,#f6eaff,#f4a9e6); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 26px rgba(240,166,228,.4));
+}
+.vnav { margin-top: 56px; }
+
+/* reading column */
 .prose { max-width: 800px; margin: 0 auto; font-size: 18.5px; line-height: 1.85; counter-reset: ch; }
 .prose p  { margin: 0 0 1.2em; color: rgba(240,234,255,.92); }
 .prose li { color: rgba(240,234,255,.92); }
 .prose strong { color: #fff; font-weight: 700; }
 .prose small.muted { font-size: 15px; }
+.prose .lead { max-width: 640px; margin: 0 auto 1.6em; text-align: center; font: italic 500 clamp(1.4rem,4vw,1.8rem)/1.4 var(--serif); color: #f3e8ff; }
+.prose .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.prose .chip { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 14px; border-radius: 10px; }
 
-/* hero: the lesson's title page */
-.prose .lh { position: relative; isolation: isolate; text-align: center; padding: 34px 0 6px; margin-bottom: 1.2em; }
-.prose .lh .orbit { position: absolute; left: 50%; top: 46%; width: 680px; max-width: 150%; height: auto; transform: translate(-50%,-50%); z-index: -1; }
-.prose .lh .eye { display: block; }
-.prose h1 {
-  margin: .05em 0 .1em; padding: .05em .2em;
-  font: 400 clamp(5rem,21vw,9.5rem)/.95 "Great Vibes", cursive;
-  background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 28px rgba(240,166,228,.35));
-}
-.prose .lead { max-width: 620px; margin: 0 auto 1em; font: italic 500 clamp(1.4rem,4vw,1.8rem)/1.4 var(--serif); color: #f3e8ff; }
-.prose .chips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 2em; }
-
-/* chapters: numbered, with a fading rule above */
+/* headings: serif, heavier; chapters numbered with a fading rule */
+.prose h2, .prose h3 { font-weight: 600; }
 .prose h2 {
-  counter-increment: ch; margin: 3.6em 0 .6em; padding-top: 30px;
-  font-size: clamp(2.4rem,6.4vw,3.4rem);
-  border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.55),transparent 75%) 1;
+  counter-increment: ch; margin: 3.4em 0 .5em; padding-top: 30px;
+  font-size: clamp(2.4rem,6.4vw,3.3rem);
+  border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.5),transparent 75%) 1;
 }
 .prose h2::before { content: counter(ch,decimal-leading-zero); display: block; margin-bottom: 8px; font: 600 12px var(--sans); letter-spacing: .32em; color: var(--pink); }
 .prose h3 { margin: 2.2em 0 .5em; font-size: 2.1rem; color: #fff; }
 
-/* colour code inside text and formulas */
-.prose .ax { color: var(--pink); font-weight: 700; }
-.prose .vb { color: #dccfff;     font-weight: 700; }
+/* pills: pink = helper, blue = verb form (matches the design reference) */
+.prose .ax, .prose .vb { display: inline-block; padding: 3px 12px; border-radius: 10px; font: 600 .86em var(--sans); white-space: nowrap; }
+.prose .ax { color: #f7b6ec; background: rgba(214,100,190,.2); }
+.prose .vb { color: #b9d4ff; background: rgba(88,132,186,.3); }
+.prose .fm .ax, .prose .fm .vb { font-size: .72em; }
 .prose mark {
   background: none; color: #fff; font-weight: 600;
   text-decoration: underline; text-decoration-color: rgba(240,166,228,.85);
   text-decoration-thickness: 2px; text-underline-offset: 5px;
 }
 
-/* tables: roomy, readable, rows you can tell apart */
+/* tables */
 .prose .tw { overflow-x: auto; margin: 1.8em 0; border-radius: 24px; border: 1px solid var(--glass-bd); background: rgba(255,255,255,.03); }
 .prose .tw table { margin: 0; border: 0; border-radius: 0; background: none; min-width: 580px; font-size: 16.5px; }
 .prose th, .prose td { padding: 15px 20px; line-height: 1.55; }
@@ -476,15 +481,22 @@ body:has(.prose) .ambient { display: none; }
 .prose tr > th:first-child { white-space: nowrap; }
 .prose tr:last-child > * { border-bottom: 0; }
 .prose tr:hover > td { background: rgba(255,255,255,.035); }
-.prose td.g-s, .prose td.g-c, .prose td.g-p, .prose td.g-pc { color: var(--gc); font-weight: 700; }
-.prose td.g-s strong, .prose td.g-c strong, .prose td.g-p strong, .prose td.g-pc strong { color: var(--gc); }
+.prose td.g-s, .prose td.g-c, .prose td.g-p, .prose td.g-pc, .prose td.g-s strong, .prose td.g-c strong, .prose td.g-p strong, .prose td.g-pc strong { color: var(--gc); font-weight: 700; }
+.g-s { --gc: #c9b6f7; }  .g-c { --gc: #f0a6e4; }  .g-p { --gc: #ffc7a1; }  .g-pc { --gc: #9fe3c4; }
 
-/* the big map: each shape gets its own column colour */
-.prose .map tr:first-child th:nth-child(2) { color: #c9b6f7; box-shadow: inset 0 -2px 0 #c9b6f7; }
-.prose .map tr:first-child th:nth-child(3) { color: #f0a6e4; box-shadow: inset 0 -2px 0 #f0a6e4; }
-.prose .map tr:first-child th:nth-child(4) { color: #ffc7a1; box-shadow: inset 0 -2px 0 #ffc7a1; }
-.prose .map tr:first-child th:nth-child(5) { color: #9fe3c4; box-shadow: inset 0 -2px 0 #9fe3c4; }
-.prose .map tr:not(:first-child) > th { font: italic 500 1.5rem var(--serif); letter-spacing: 0; text-transform: none; color: #fff; }
+/* THE MAP: boxed grid, centred pills, axis labels */
+.prose .mapw { margin: 2em 0; }
+.prose .lblx { display: flex; align-items: center; gap: 14px; margin: 0 0 10px 48px; font: 600 11.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(233,226,250,.65); }
+.prose .lblx::before, .prose .lblx::after { content: ""; flex: 1; height: 1px; background: rgba(220,210,255,.3); }
+.prose .mapb { display: flex; gap: 12px; }
+.prose .lbly { writing-mode: vertical-rl; transform: rotate(180deg); width: 36px; flex: none; display: flex; align-items: center; justify-content: center; font: 600 11.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(233,226,250,.65); }
+.prose .mapb .tw { flex: 1; min-width: 0; margin: 0; }
+.prose .map table { min-width: 660px; }
+.prose .map th, .prose .map td { text-align: center; vertical-align: middle; padding: 18px 12px; border-right: 1px solid rgba(220,210,255,.1); }
+.prose .map tr > *:last-child { border-right: 0; }
+.prose .map th { font: 600 17px var(--sans); letter-spacing: 0; text-transform: none; color: #fff; }
+.prose .map tr:first-child th { background: rgba(255,255,255,.05); }
+.prose .map.ex td { text-align: left; vertical-align: top; font-size: 16px; padding: 16px 18px; }
 
 /* one tense = one card, tinted with its family colour */
 .prose .tn {
@@ -492,63 +504,65 @@ body:has(.prose) .ambient { display: none; }
   border: 1px solid color-mix(in srgb, var(--gc) 38%, transparent);
   background: linear-gradient(170deg, color-mix(in srgb, var(--gc) 10%, transparent), rgba(255,255,255,.02) 60%);
 }
-.prose .tn::before {
-  content: attr(data-g); display: inline-block; padding: 4px 14px; border-radius: 99px;
-  font: 700 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #1a0b2b; background: var(--gc);
-}
+.prose .tn::before { content: attr(data-g); display: inline-block; padding: 4px 14px; border-radius: 99px; font: 700 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #1a0b2b; background: var(--gc); }
 .prose .tn h3 { margin: .25em 0 .3em; font-size: 2.6rem; }
 .prose .tn .fm { border-color: color-mix(in srgb, var(--gc) 40%, transparent); background: rgba(0,0,0,.2); }
 .prose .tn .fm small, .prose .tn th { color: var(--gc); }
 .prose .tn .tw { border: 0; background: rgba(0,0,0,.16); }
 .prose .tn .tm i { background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 55%, transparent), var(--gc)); box-shadow: 0 0 14px var(--gc); }
 
-/* formula card */
 .prose .fm { margin: 1.3em 0; padding: 18px 26px; border-radius: 22px; border: 1px solid var(--glass-bd); background: linear-gradient(160deg,rgba(201,182,247,.12),rgba(240,166,228,.05)); }
 .prose .fm small { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--lav); }
-.prose .fm b { display: block; font: italic 500 clamp(1.3rem,4.2vw,1.75rem)/1.45 var(--serif); color: #f3e8ff; }
+.prose .fm b { display: block; font: italic 500 clamp(1.3rem,4.2vw,1.75rem)/1.6 var(--serif); color: #f3e8ff; }
 
-/* time-map: <div class="tm" style="--a:22%;--b:22%;--c:38%"><b></b><i></i><u></u></div>
-   a,b = start/end of the action (same = one moment) · c = second point (optional) · NOW sits at 50% */
-.tm { position: relative; height: 34px; margin: 34px 4px 10px; }
-.tm::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg,rgba(201,182,247,.12),rgba(201,182,247,.5) 50%,rgba(201,182,247,.12)); }
-.tm b { position: absolute; left: 50%; top: 9px; width: 2px; height: 16px; background: #fff; opacity: .8; }
-.tm b::after { content: "now"; position: absolute; left: 50%; top: -18px; transform: translateX(-50%); font: 600 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #fff; opacity: .8; }
-.tm i { position: absolute; top: 11px; left: var(--a); width: calc(var(--b) - var(--a)); min-width: 12px; height: 12px; border-radius: 99px; background: linear-gradient(90deg,var(--lav),var(--pink)); box-shadow: 0 0 12px var(--pink); }
-.tm u { position: absolute; top: 10px; left: var(--c); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid #fff; background: var(--bg); box-shadow: 0 0 10px rgba(255,255,255,.5); }
+/* TIME-MAP  <div class="tm" style="--a:22%;--b:22%;--c:38%"><b></b><s class="p">past</s><s class="f">future</s><i></i><u></u></div>
+   a,b = start/end of the action (equal = one moment) · c = second point (optional) · NOW is the white tick at 50% */
+.tm { position: relative; height: 72px; margin: 28px 6px 14px; }
+.tm::before { content: ""; position: absolute; left: 0; right: 0; top: 29px; height: 10px; border-radius: 10px; background: linear-gradient(90deg,rgba(201,182,247,.16),rgba(201,182,247,.5) 50%,rgba(201,182,247,.16)); }
+.tm b { position: absolute; z-index: 2; left: 50%; top: 18px; width: 4px; height: 32px; margin-left: -2px; border-radius: 4px; background: #fff; box-shadow: 0 0 12px rgba(255,255,255,.7); }
+.tm b::after { content: "now"; position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font: 700 13px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #fff; }
+.tm s { position: absolute; bottom: 0; text-decoration: none; font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--lav); opacity: .85; }
+.tm s.p { left: 0; }  .tm s.f { right: 0; }
+.tm i { position: absolute; top: 25px; left: var(--a); width: calc(var(--b) - var(--a)); min-width: 18px; height: 18px; border-radius: 99px; background: linear-gradient(90deg,var(--lav),var(--pink)); box-shadow: 0 0 14px var(--pink); }
+.tm u { position: absolute; z-index: 1; top: 23px; left: var(--c); width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 3px solid #fff; background: #140a26; box-shadow: 0 0 12px rgba(255,255,255,.5); }
 
-/* callouts: brighter text, more air */
+/* callouts */
 .prose .callout { margin: 2.2em 0; padding: 24px 28px 24px 66px; border-radius: 26px; }
 .prose .callout::before { left: 28px; top: 29px; width: 20px; height: 20px; }
 .prose .callout p { margin: 0; color: #f1eaff; }
+.prose .callout.big { padding: 30px 34px; }
+.prose .callout.big::before { display: none; }
+.prose .callout h3 { margin: 0 0 .3em; font-size: 2.1rem; }
 
-/* duel: two cards side by side (the second one glows) */
+/* duel cards */
 .prose .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.6em 0; }
 .prose .vs > div { padding: 24px 26px; border-radius: 26px; border: 1px solid var(--glass-bd); background: var(--glass); }
 .prose .vs > div:last-child { border-color: rgba(240,166,228,.4); background: linear-gradient(160deg,rgba(214,130,222,.14),rgba(130,100,230,.06)); }
-.prose .vs h4 { margin: 0 0 10px; font: 500 1.7rem var(--serif); color: #fff; }
+.prose .vs h4 { margin: 0 0 10px; font: 600 1.7rem var(--serif); color: #fff; }
 .prose .vs p { margin: 0 0 .7em; font-size: 17px; }
 
-/* numbered exercise list */
+/* exercises */
 .prose ol.nums { counter-reset: n; }
 .prose ol.nums li { counter-increment: n; padding: 9px 0 9px 42px; }
 .prose ol.nums li::before { content: counter(n); top: 8px; width: auto; height: auto; background: none; clip-path: none; font: italic 500 1.5rem/1.5 var(--serif); color: var(--pink); }
-
-/* click-to-reveal answers */
 .prose details.ans { margin: 8px 0 26px; }
 .prose .ans summary { display: inline-block; cursor: pointer; list-style: none; padding: 8px 20px; border-radius: 99px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--lav); background: var(--glass); border: 1px solid var(--glass-bd); transition: border-color .5s, color .5s; }
 .prose .ans summary::-webkit-details-marker { display: none; }
 .prose .ans summary:hover, .prose .ans[open] summary { color: var(--pink); border-color: rgba(240,166,228,.45); }
 .prose .ans > div { margin-top: 12px; padding: 16px 20px; border-radius: 18px; font-size: 16.5px; line-height: 1.7; background: rgba(143,224,179,.08); border: 1px solid rgba(143,224,179,.3); }
-
-/* placeholder where js/quiz.js will mount a quiz later */
 .prose .slot { margin: 2em 0; padding: 30px; text-align: center; border-radius: 24px; border: 1px dashed rgba(201,182,247,.4); color: var(--lav); opacity: .85; }
 
 @media (max-width: 860px) {
+  .island { padding: 30px 18px 32px; border-radius: 28px; }
   .prose { font-size: 17px; }
   .prose .vs { grid-template-columns: 1fr; }
   .prose .tn { padding: 24px 16px 8px; border-radius: 26px; }
   .prose .tn h3 { font-size: 2.1rem; }
   .prose th, .prose td { padding: 12px 14px; }
   .prose .callout { padding: 22px 20px 22px 54px; }
+  .prose .callout.big { padding: 24px 20px; }
   .prose .callout::before { left: 20px; }
+  .prose .lbly { display: none; }
+  .prose .lblx { margin-left: 0; }
+  .veye { font-size: 11px; letter-spacing: .18em; gap: 10px; }
 }
