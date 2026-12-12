@@ -412,4 +412,3 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
   .course { padding: 110px 18px 60px; }
   .mod { padding: 26px 20px; }
 }
-*, *::before, *::after { animation: none !important; }
