@@ -13,6 +13,7 @@ const BUCKET = "lessons";
 const $ = id => document.getElementById(id);
 let course = null;   // the parsed course.json
 let flat = [];       // every lesson in order (for Previous / Next)
+let ctx = {};        // lesson id -> label shown above the title
 
 /* tiny helper: make an element with a class and text. textContent keeps titles safe */
 function el(tag, cls, text) {
@@ -58,7 +59,11 @@ function buildFlatList() {
   flat = [];
   course.modules.forEach(m => {
     flat.push(m.intro);
-    m.parts.forEach(p => p.lessons.forEach(l => flat.push(l)));
+    ctx[m.intro.id] = m.title + " · Introduction";
+    m.parts.forEach(p => p.lessons.forEach((l, k) => {
+      flat.push(l);
+      ctx[l.id] = p.title + " · Lesson " + String(k + 1).padStart(2, "0") + " / " + String(p.lessons.length).padStart(2, "0");
+    }));
   });
 }
 
@@ -112,8 +117,7 @@ async function route() {
   $("index").hidden = true;
   $("viewer").hidden = false;
   $("vtitle").textContent = lesson.title;
-  $("vday").textContent = lesson.day ? "Day " + lesson.day : "";
-  $("vday").hidden = !lesson.day;
+  $("veye").textContent = (ctx[id] || "") + (lesson.day ? " · Day " + lesson.day : "");
   $("vbody").innerHTML = "<p>Loading…</p>";
   window.scrollTo(0, 0);
 
