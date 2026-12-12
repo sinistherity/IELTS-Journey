@@ -25,12 +25,15 @@ function el(tag, cls, text) {
 
 /* download one text file from the private bucket. returns null if it is missing */
 async function getFile(path) {
-  const { data, error } = await sb.storage.from(BUCKET).download(path);
+  // signed URL + no-store = always the newest file (plain download can be cached for an hour)
+  const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 60);
   if (error || !data) {
     console.warn("Lesson file not loaded. Path asked for:", JSON.stringify(path), "| Supabase says:", error && error.message);
     return null;
   }
-  return data.text();
+  const r = await fetch(data.signedUrl, { cache: "no-store" });
+  if (!r.ok) { console.warn("Lesson file not loaded:", JSON.stringify(path), "| HTTP", r.status); return null; }
+  return r.text();
 }
 
 /* ---------- 1. start ---------- */
@@ -124,19 +127,16 @@ async function route() {
   $("vbody").innerHTML = "<p>Loading…</p>";
   window.scrollTo(0, 0);
 
-  // previous / next buttons
-  setNav($("prev"), flat[i - 1]);
-  setNav($("next"), flat[i + 1]);
+  // Practice button: goes to lesson.practice (an id from course.json) once such pages exist
+  const pr = $("practice");
+  pr.href = "#" + (lesson.practice || id);
+  pr.toggleAttribute("aria-disabled", !lesson.practice);
+  $("soon").hidden = !!lesson.practice;
 
   const html = await getFile(lesson.file);
   if (id !== location.hash.slice(1)) return;   // you already clicked something else
   $("vbody").innerHTML = html ||
     "<p>This lesson isn't ready yet. Check back soon!</p>";
-}
-
-function setNav(btn, target) {
-  btn.hidden = !target;
-  if (target) btn.href = "#" + target.id;
 }
 
 start();
