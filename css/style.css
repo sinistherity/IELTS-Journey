@@ -412,3 +412,61 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
   .course { padding: 110px 18px 60px; }
   .mod { padding: 26px 20px; }
 }
+
+/* 16. LESSON EXTRAS: tables, formulas, time-maps, duels, exercises -------- */
+
+/* big tables scroll sideways on phones instead of breaking the page */
+.prose .tw { overflow-x: auto; margin: 1.6em 0; border-radius: 20px; }
+.prose .tw table { margin: 0; min-width: 560px; }
+.prose td { vertical-align: top; color: rgba(233,226,250,.84); }
+.prose tbody th, .prose tr > th:first-child { white-space: nowrap; }
+
+/* colour code: helper (auxiliary) and main-verb form */
+.prose .ax { color: var(--pink); font-weight: 600; }
+.prose .vb { color: #9cc4ff;     font-weight: 600; }
+
+/* highlighted verb group inside an example */
+.prose mark { background: none; color: #fff; padding: 0 2px; border-radius: 3px; box-shadow: inset 0 -.5em 0 rgba(240,166,228,.28); }
+
+/* big intro sentence */
+.prose .lead { font: italic 500 clamp(1.3rem,3.6vw,1.65rem)/1.45 var(--serif); color: #f3e8ff; }
+
+/* formula card */
+.prose .fm { margin: 1.2em 0; padding: 16px 24px; border-radius: 22px; border: 1px solid var(--glass-bd); background: linear-gradient(160deg,rgba(201,182,247,.12),rgba(240,166,228,.05)); }
+.prose .fm small { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--lav); }
+.prose .fm b { display: block; font: italic 500 clamp(1.15rem,3.8vw,1.55rem)/1.4 var(--serif); color: #f3e8ff; }
+
+/* time-map: <div class="tm" style="--a:22%;--b:22%;--c:38%"><b></b><i></i><u></u></div>
+   a,b = start/end of the action (same = single moment) · c = second point (optional) · NOW sits at 50% */
+.tm { position: relative; height: 34px; margin: 30px 4px 6px; }
+.tm::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg,rgba(201,182,247,.12),rgba(201,182,247,.5) 50%,rgba(201,182,247,.12)); }
+.tm b { position: absolute; left: 50%; top: 9px; width: 2px; height: 16px; background: var(--lav); }
+.tm b::after { content: "now"; position: absolute; left: 50%; top: -17px; transform: translateX(-50%); font: 600 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--lav); }
+.tm i { position: absolute; top: 11px; left: var(--a); width: calc(var(--b) - var(--a)); min-width: 12px; height: 12px; border-radius: 99px; background: linear-gradient(90deg,var(--lav),var(--pink)); box-shadow: 0 0 12px var(--pink); }
+.tm u { position: absolute; top: 10px; left: var(--c); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid #9cc4ff; background: var(--bg); box-shadow: 0 0 10px rgba(156,196,255,.6); }
+
+/* duel: two cards side by side (the second one glows) */
+.prose .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.4em 0; }
+.prose .vs > div { padding: 20px 22px; border-radius: 22px; border: 1px solid var(--glass-bd); background: var(--glass); }
+.prose .vs > div:last-child { border-color: rgba(240,166,228,.4); background: linear-gradient(160deg,rgba(214,130,222,.14),rgba(130,100,230,.06)); }
+.prose .vs h4 { margin: 0 0 8px; font: 500 1.5rem var(--serif); color: #f3e8ff; }
+.prose .vs p { margin: 0 0 .6em; font-size: 15px; }
+
+/* numbered exercise list */
+.prose ol.nums { counter-reset: n; }
+.prose ol.nums li { counter-increment: n; padding-left: 38px; }
+.prose ol.nums li::before { content: counter(n); top: 5px; width: auto; height: auto; background: none; clip-path: none; font: italic 500 1.3rem/1.5 var(--serif); color: var(--pink); }
+
+/* click-to-reveal answers */
+.prose details.ans { margin: 6px 0 22px; }
+.prose .ans summary { display: inline-block; cursor: pointer; list-style: none; padding: 6px 18px; border-radius: 99px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--lav); background: var(--glass); border: 1px solid var(--glass-bd); transition: border-color .5s, color .5s; }
+.prose .ans summary::-webkit-details-marker { display: none; }
+.prose .ans summary:hover, .prose .ans[open] summary { color: var(--pink); border-color: rgba(240,166,228,.45); }
+.prose .ans > div { margin-top: 12px; padding: 14px 18px; border-radius: 18px; font-size: 15px; background: rgba(143,224,179,.08); border: 1px solid rgba(143,224,179,.3); }
+
+/* placeholder where js/quiz.js will mount a quiz later */
+.prose .slot { margin: 1.8em 0; padding: 26px; text-align: center; border-radius: 22px; border: 1px dashed rgba(201,182,247,.4); color: var(--lav); opacity: .8; }
+
+@media (max-width: 860px) {
+  .prose .vs { grid-template-columns: 1fr; }
+}
