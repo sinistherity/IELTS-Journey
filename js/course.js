@@ -26,7 +26,10 @@ function el(tag, cls, text) {
 /* download one text file from the private bucket. returns null if it is missing */
 async function getFile(path) {
   const { data, error } = await sb.storage.from(BUCKET).download(path);
-  if (error || !data) return null;
+  if (error || !data) {
+    console.warn("Lesson file not loaded. Path asked for:", JSON.stringify(path), "| Supabase says:", error && error.message);
+    return null;
+  }
   return data.text();
 }
 
