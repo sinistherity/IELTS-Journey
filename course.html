@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <title>Your course | IELTS Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-ambient>
@@ -30,15 +30,16 @@
   </section>
 
   <!-- VIEW 2: one lesson -->
-  <section id="viewer" hidden>
-    <div class="vbar">
-      <a class="pill" href="#">← Back to course</a>
-      <span class="chip" id="vday"></span>
+  <section id="viewer" class="island" hidden>
+    <div class="vh">
+      <svg class="orbit" viewBox="0 0 680 400" fill="none" stroke="rgba(205,195,240,.3)"><circle cx="340" cy="200" r="170"/><circle cx="340" cy="200" r="255" stroke-dasharray="5 6"/><circle cx="548" cy="64" r="5" fill="#b9a4f5" stroke="none"/><circle cx="118" cy="300" r="4" fill="#f0a6e4" stroke="none"/></svg>
+      <p class="veye" id="veye"></p>
+      <h1 id="vtitle"></h1>
     </div>
-    <h1 id="vtitle"></h1>
     <article class="prose" id="vbody"></article>
     <div class="vnav">
       <a class="pill" id="prev" href="#">← Previous</a>
+      <a class="pill" href="#">Back to course</a>
       <a class="pill" id="next" href="#">Next →</a>
     </div>
   </section>
