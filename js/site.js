@@ -51,6 +51,9 @@
     );
     items.forEach(e => io.observe(e));
   }
-
+/* pause all animations while the tab is hidden (saves battery + fan noise) */
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('paused', document.hidden);
+  });
   window.IJ = { sparkles };   // so lesson pages can reuse it if they want
 })();
