@@ -412,3 +412,27 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
   .course { padding: 110px 18px 60px; }
   .mod { padding: 26px 20px; }
 }
+/* 16. PERFORMANCE (paste at the very bottom of style.css) ------------------
+   Same look, much cheaper to draw: no live blur, pre-made grain tile. */
+
+/* frosted blur re-draws every frame over the moving nebula = the helicopter.
+   Switch it off and make the glass a tiny bit more solid instead. */
+header.s, .pill, .card, .callout {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+header.s  { background: rgba(12,6,23,.82); }
+.card     { background: linear-gradient(160deg, rgba(40,22,70,.55), rgba(22,12,40,.6)); }
+.callout  { background: rgba(34,20,60,.55); }
+.pill     { background: rgba(255,255,255,.08); }
+
+/* grain: static picture tile instead of a live noise filter */
+body::after {
+  background: url("../assets/grain.png");
+  background-size: 180px 180px;
+}
+
+/* js/site.js adds .paused when the tab is hidden: freeze every animation */
+body.paused *, body.paused *::before, body.paused *::after {
+  animation-play-state: paused !important;
+}
