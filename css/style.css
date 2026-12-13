@@ -461,10 +461,9 @@ main:has(#viewer:not([hidden])) { overflow-x: visible; }
 .island::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
   background-repeat: repeat-y;
-  background-size: 100% 680px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 680'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M36 74 L38.5 83 L47.5 85.5 L38.5 88 L36 97 L33.5 88 L24.5 85.5 L33.5 83 Z' opacity='.55'/%3E%3Cpath d='M68 240 L69.8 246 L75.8 247.8 L69.8 249.6 L68 255.6 L66.2 249.6 L60.2 247.8 L66.2 246 Z' opacity='.4'%3E%3Cpath d='M74 590 L75.5 595 L80.5 596.5 L75.5 598 L74 603 L72.5 598 L67.5 596.5 L72.5 595 Z' opacity='.38'/%3E%3Ccircle cx='54' cy='160' r='1.6' opacity='.45'/%3E%3Ccircle cx='44' cy='340' r='1.4' opacity='.35'/%3E%3Ccircle cx='60' cy='515' r='1.7' opacity='.45'/%3E%3Cpath d='M1042 115 L1044.5 124 L1053.5 126.5 L1044.5 129 L1042 138 L1039.5 129 L1030.5 126.5 L1039.5 124 Z' opacity='.55'/%3E%3Cpath d='M1012 305 L1013.8 311 L1019.8 312.8 L1013.8 314.6 L1012 320.6 L1010.2 314.6 L1004.2 312.8 L1010.2 311 Z' opacity='.4'/%3E%3Cpath d='M1006 625 L1007.5 630 L1012.5 631.5 L1007.5 633 L1006 638 L1004.5 633 L999.5 631.5 L1004.5 630 Z' opacity='.38'/%3E%3Ccircle cx='1024' cy='210' r='1.6' opacity='.45'%3E%3Ccircle cx='1020' cy='565' r='1.7' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 1050px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1050'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M36 140 L37.7 146 L43.7 147.7 L37.7 149.4 L36 155.4 L34.3 149.4 L28.3 147.7 L34.3 146 Z' opacity='.42'/%3E%3Cpath d='M54 620 L55.4 625 L60.4 626.4 L55.4 627.8 L54 632.8 L52.6 627.8 L47.6 626.4 L52.6 625 Z' opacity='.32'/%3E%3Ccircle cx='46' cy='380' r='1.1' opacity='.35'/%3E%3Cpath d='M1044 240 L1045.7 246 L1051.7 247.7 L1045.7 249.4 L1044 255.4 L1042.3 249.4 L1036.3 247.7 L1042.3 246 Z' opacity='.42'/%3E%3Cpath d='M1026 760 L1027.4 765 L1032.4 766.4 L1027.4 767.8 L1026 772.8 L1024.6 767.8 L1019.6 766.4 L1024.6 765 Z' opacity='.32'/%3E%3Ccircle cx='1034' cy='500' r='1.1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
 }
-.island > * { position: relative; z-index: 1; }
 
 /* title block: neat, unclipped glow sitting behind the white orbit circles */
 .vh {
