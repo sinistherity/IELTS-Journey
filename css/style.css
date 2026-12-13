@@ -135,8 +135,8 @@ header.off { transform: translateY(calc(-100% + 90px)); pointer-events: none; }
   padding-top: calc(9px + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid rgba(255,255,255,.14);
 }
-.logo     { display: block; width: 148px; height: 48px; overflow: hidden; }
-.logo img { width: 176px; margin: -24px 0 0 -14px; display: block; }   /* crops the transparent padding in logo.png */
+.logo     { display: block; width: 152px; height: 50px; overflow: hidden; }
+.logo img { width: 174px; margin: -21px 0 0 -11px; display: block; }   /* fits full swirl without clipping */
 nav       { display: flex; align-items: center; gap: 32px; }
 nav a     { color: #ece6fb; text-decoration: none; font-size: 14.5px; opacity: .9; transition: color .5s, opacity .5s; }
 nav a:hover { opacity: 1; color: var(--pink); }
@@ -342,9 +342,9 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
   nav a:not(.pill) { display: none; }
   .g2, .g3, .g4 { grid-template-columns: 1fr; }
   body      { font-size: 14.5px; }
-  .logo     { width: 112px; height: 36px; }
-  .logo img { width: 134px; margin: -18px 0 0 -11px; }
-  .nav      { padding: 5px 14px; padding-top: calc(5px + env(safe-area-inset-top, 0px)); }
+  .logo     { width: 118px; height: 38px; }
+  .logo img { width: 136px; margin: -17px 0 0 -9px; }
+  .nav      { padding: 6px 14px; padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
   .nav .pill { padding: 6px 14px; font-size: 13px; }
   .pill     { padding: 6px 14px; font-size: 12.5px; }
   .pill.cta { font-size: 14.5px; padding: 7px 20px; }
@@ -434,12 +434,12 @@ a.pill { color: #fff; }                                   /* links styled as pil
 body:has(#viewer:not([hidden])) .neb,
 body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .course:has(#viewer:not([hidden])) { max-width: 1080px; }
-.course { overflow-x: clip; }
+.course { overflow-x: visible; }                          /* lets the frosted canvas shadow breathe without clipping */
+main:has(#viewer:not([hidden])) { overflow-x: visible; }
 
 /* frosted glass canvas: lets the soft atmosphere show through gently */
 .island {
   position: relative;
-  overflow: hidden;
   padding: 46px 56px 48px;
   border-radius: 36px;
   background:
@@ -458,17 +458,21 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
     0 0 90px rgba(175,130,255,.12);
 }
 
-/* title block: neat, contained inside the canvas */
+/* title block: neat, unclipped glow sitting behind the white orbit circles */
 .vh {
   position: relative; isolation: isolate; text-align: center;
-  padding: 22px 24px 18px; margin: 0 auto 8px; max-width: 680px;
-  border-radius: 28px;
-  background: radial-gradient(ellipse 75% 65% at 50% 52%, rgba(240,166,228,.12), rgba(201,182,247,.05) 55%, transparent 78%);
+  padding: 24px 24px 20px; margin: 0 auto 10px; max-width: 720px;
+}
+.vh::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: min(560px, 100%); height: 240px; transform: translate(-50%, -50%);
+  z-index: -2; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,166,228,.17), rgba(190,150,255,.08) 45%, transparent 74%);
 }
 .vh .orbit {
   position: absolute; left: 50%; top: 52%;
   width: min(430px, 84%); max-width: 100%; height: auto;
-  transform: translate(-50%,-50%); z-index: -1; opacity: .55;
+  transform: translate(-50%,-50%); z-index: -1; opacity: .6;
 }
 .veye {
   display: inline-flex; justify-content: center; align-items: center; gap: 12px;
@@ -531,7 +535,7 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
   border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.5),transparent 80%) 1;
 }
 .prose h2[data-s]::before {
-  content: "\2726\00a0\00a0" attr(data-s); display: block; margin: 0 0 12px;
+  content: "º6 a0 a0" attr(data-s); display: block; margin: 0 0 12px;
   font: 600 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--lav); opacity: .9;
 }
 .prose h3 { margin: 44px 0 12px; font-size: 2rem; font-weight: 500; color: #fff; }
@@ -823,8 +827,8 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 .prose .cx p { position: relative; margin: 0; padding: 16px 20px 16px 62px; font-size: 17px; line-height: 1.55; }
 .prose .cx p::before { position: absolute; left: 20px; top: 16px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 14px/1 var(--sans); }
 .prose .cx .no  { background: rgba(255,143,189,.07); color: rgba(255,214,236,.8); text-decoration: line-through; text-decoration-color: rgba(255,143,189,.75); text-decoration-thickness: 1.5px; }
-.prose .cx .no::before  { content: "\2715"; color: #ffb4d6; background: rgba(255,143,189,.2); }
-.prose .cx .yes::before { content: "\2713"; color: #d6ffe6; background: rgba(143,224,179,.34); }
+.prose .cx .no::before  { content: "¹5"; color: #ffb4d6; background: rgba(255,143,189,.2); }
+.prose .cx .yes::before { content: "¹3"; color: #d6ffe6; background: rgba(143,224,179,.34); }
 .prose .cx .why { grid-column: 1 / -1; padding: 9px 20px 11px 62px; font-size: 14px; letter-spacing: .04em; color: var(--lav); border-top: 1px solid rgba(220,210,255,.1); background: rgba(0,0,0,.14); }
 .prose .cx .why::before { content: none; }
 
@@ -843,8 +847,24 @@ body:has(#viewer:not([hidden])) .ambient .b { animation: none; }
 
 /* o. PHONES --------------------------------------------------------------------------------------- */
 @media (max-width: 860px) {
-  .island { padding: 20px 12px 22px; border-radius: 22px; }
+  /* full-screen frosted glass canvas on mobile + no sparkles on lesson pages */
+  body:has(#viewer:not([hidden])) .ambient .sp { display: none !important; }
+  .course:has(#viewer:not([hidden])) { padding: 66px 0 0; max-width: 100%; }
+  .course:has(#viewer:not([hidden])) .vbar { padding: 0 14px; margin-bottom: 12px; }
+  .course:has(#viewer:not([hidden])) .vnav {
+    margin-top: 0; padding: 22px 14px 44px;
+    background: linear-gradient(180deg, rgba(18,8,38,.58), rgba(14,6,30,.72));
+    backdrop-filter: blur(20px) saturate(125%);
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
+  }
+  .island {
+    padding: 20px 14px 24px;
+    border-radius: 26px 26px 0 0;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+  }
   .vh { padding: 12px 8px 10px; border-radius: 18px; margin-bottom: 4px; }
+  .vh::before { width: min(320px, 95%); height: 170px; }
   .vh .orbit { width: min(270px, 82%); opacity: .45; }
   .island h1 { font-size: clamp(3.3rem,14.5vw,4.5rem); }
   .vend { margin-top: 34px; padding-top: 24px; }
