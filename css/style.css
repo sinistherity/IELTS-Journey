@@ -376,55 +376,6 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
   .rv { opacity: 1; transform: none; }
 }
 
-/* 15. COURSE PAGE (course.html) ------------------------------------------ */
-.course { position: relative; z-index: 2; max-width: 880px; margin: 0 auto; padding: 130px 22px 80px; }
-.course h1 { margin: 6px 0 10px; }
-.course .sub { margin: 0 0 34px; }
-
-/* one big module card */
-.mod { text-align: left; margin-bottom: 28px; padding: 34px 32px; }
-.mod .numeral { font: italic 500 1.3rem var(--serif); color: var(--lav); }
-.mod h2 { font-size: clamp(1.8rem,4vw,2.4rem); margin: 0 0 4px; }
-.mod .blurb { opacity: .7; margin-bottom: 22px; }
-
-/* a clickable row (intro or lesson) */
-.row-link {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  margin: 8px 0; padding: 14px 20px; border-radius: 18px;
-  color: var(--ink); text-decoration: none;
-  background: var(--glass); border: 1px solid var(--glass-bd);
-  transition: border-color .5s, box-shadow .6s, background .5s;
-}
-.row-link:hover { border-color: var(--glass-bd-hi); box-shadow: 0 0 24px rgba(240,166,228,.2); }
-.row-link.intro { border-color: rgba(240,166,228,.45); background: linear-gradient(160deg,rgba(214,130,222,.16),rgba(130,100,230,.08)); font-weight: 600; }
-
-/* a part (Grammar, Reading...) that opens and closes */
-.part { margin-top: 14px; border-radius: 22px; border: 1px solid var(--glass-bd); background: var(--glass); padding: 4px 16px 12px; }
-.part summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 14px 4px; cursor: pointer; list-style: none;
-  font: 500 1.5rem var(--serif); color: #f3e8ff;
-}
-.part summary::-webkit-details-marker { display: none; }
-.part[open] summary { color: var(--pink); }
-.part .soon { opacity: .5; padding: 0 4px 6px; font-size: 14px; }
-
-/* lesson viewer */
-.vbar, .vnav { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.vbar { margin-bottom: 26px; }
-.vnav { margin-top: 50px; }
-
-@media (max-width: 860px) {
-  .course { padding: 88px 12px 48px; }
-  .vbar { margin-bottom: 16px; gap: 8px; }
-  .vnav { margin-top: 32px; gap: 10px; }
-  .mod { padding: 20px 16px; border-radius: 22px; margin-bottom: 18px; }
-  .mod h2 { font-size: clamp(1.5rem,6.5vw,1.95rem); }
-  .row-link { padding: 11px 14px; border-radius: 14px; font-size: 13.5px; }
-  .part { border-radius: 18px; padding: 2px 12px 8px; }
-  .part summary { padding: 11px 2px; font-size: 1.25rem; }
-}
-
 /* 16. LESSON PAGES ---------------------------------------------------------
    Frosted glass canvas over the ambient atmosphere, slightly wider than before. */
 
