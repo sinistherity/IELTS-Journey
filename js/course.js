@@ -268,10 +268,11 @@ function drawIndex() {
       d.appendChild(body);
       parts.appendChild(d);
     });
-    blk.appendChild(parts);
-
+    const mbody = el("div", "mbody");
+    mbody.appendChild(parts);
     const end = special(m.conclusion, "end");
-    if (end) blk.appendChild(end);
+    if (end) mbody.appendChild(end);
+    blk.appendChild(mbody);
     box.appendChild(blk);
   });
 }
