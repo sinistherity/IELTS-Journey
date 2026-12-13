@@ -5,6 +5,11 @@
    Performance: no backdrop-filter on the big blocks, no canvas, no JS animation.
    ========================================================================== */
 
+/* ---- page container: lives here so edits to style.css can't break the page ---- */
+.course { position: relative; z-index: 2; max-width: 880px; margin: 0 auto; padding: 130px 22px 80px; }
+.course h1 { margin: 6px 0 10px; }
+@media (max-width: 860px) { .course { padding: 88px 12px 48px; } }
+
 .course:has(#index:not([hidden])) { width: min(1260px, 100%); max-width: none; margin-left: auto; margin-right: auto; padding-top: 112px; }
 html, body { overflow-x: clip; }
 #index { position: relative; }
@@ -23,7 +28,7 @@ html, body { overflow-x: clip; }
 }
 .itop .veye { background: rgba(18,9,36,.92); }   /* solid, so the circle line doesn't cross the label */
 .itop h1 {
-  display: inline-block; margin: -.12em 0 -.16em; padding: .24em .5em;   /* roomy box: the script swashes are not clipped */
+  display: block; width: fit-content; margin: -.12em auto -.16em; padding: .24em .5em;   /* roomy box: the script swashes are not clipped */
   font: 400 clamp(5rem,15vw,8.6rem)/1 "Great Vibes", cursive;
   background: linear-gradient(90deg,#f8efff,#f4a9e6); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 24px rgba(240,166,228,.35));
