@@ -1,6 +1,6 @@
 /* IELTS Journey: shared page script (every page except the index, which keeps its own hero code)
    - builds the fixed atmosphere (nebula + glow blobs + sparkles) when <body data-ambient>
-   - blurs the header once you scroll
+   - blurs the header once you scroll, and slides it away when scrolling down
    - fades in anything with class .rv */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,10 +32,22 @@
     document.body.prepend(amb);
   }
 
-  /* header blur on scroll */
+  /* header blur + hide on scroll down */
   const hd = document.querySelector('header');
   if (hd) {
-    const onScroll = () => hd.classList.toggle('s', scrollY > 30);
+    let lastY = scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, scrollY);
+      hd.classList.toggle('s', y > 30);
+      if (y <= 80) {
+        hd.classList.remove('off');
+      } else if (y > lastY + 8) {
+        hd.classList.add('off');
+      } else if (y < lastY - 8) {
+        hd.classList.remove('off');
+      }
+      lastY = y;
+    };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -51,7 +63,8 @@
     );
     items.forEach(e => io.observe(e));
   }
-/* pause all animations while the tab is hidden (saves battery + fan noise) */
+
+  /* pause all animations while the tab is hidden (saves battery + fan noise) */
   document.addEventListener('visibilitychange', () => {
     document.body.classList.toggle('paused', document.hidden);
   });
