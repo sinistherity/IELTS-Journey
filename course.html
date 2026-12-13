@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#0c0617">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
-<title>Your course | IELTS Journey</title>
+<title>Modules | IELTS Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/course.css">
 </head>
 <body data-ambient>
 
@@ -21,12 +22,34 @@
 <!-- stays hidden until js/course.js confirms you are logged in -->
 <main class="course" hidden>
 
-  <!-- VIEW 1: the course index -->
+  <!-- VIEW 1: the course index (cards are drawn by js/course.js from course.json) -->
   <section id="index">
-    <span class="eye">Your course</span>
-    <h1>Your <em>journey</em></h1>
-    <p class="sub">Follow the days in order, or jump around. The "Day" tags are just a suggestion.</p>
-    <div id="modules"></div>
+
+    <!-- decorative orbit circles (static svg, no canvas, no animation) -->
+    <svg class="deco deco-r" viewBox="0 0 220 220" aria-hidden="true"><g fill="none" stroke="rgba(225,215,255,.42)"><circle cx="110" cy="110" r="34"/><circle cx="110" cy="110" r="60"/><circle cx="110" cy="110" r="86" stroke-opacity=".7"/><circle cx="110" cy="110" r="108" stroke-dasharray="4 6" stroke-opacity=".6"/></g><circle cx="186" cy="34" r="4.5" fill="#fff"/><circle cx="110" cy="110" r="3" fill="#f0a6e4"/></svg>
+    <svg class="deco deco-l" viewBox="0 0 300 560" aria-hidden="true"><g fill="none" stroke="rgba(225,215,255,.4)"><path d="M150 150v400"/><path d="M136 128h28M150 114v28"/><circle cx="0" cy="430" r="210" stroke-dasharray="5 8" stroke-opacity=".7"/><circle cx="0" cy="430" r="150" stroke-opacity=".5"/></g><path d="M222 290l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff" opacity=".75"/></svg>
+    <svg class="deco deco-b" viewBox="0 0 1200 420" aria-hidden="true"><g fill="none" stroke="rgba(225,215,255,.34)"><circle cx="600" cy="520" r="330"/><circle cx="600" cy="520" r="430" stroke-dasharray="5 9" stroke-opacity=".7"/><circle cx="600" cy="520" r="520" stroke-opacity=".45"/></g><circle cx="912" cy="212" r="4" fill="#fff"/><circle cx="262" cy="262" r="3.5" fill="#f0a6e4"/></svg>
+
+    <div class="ihead">
+      <svg class="orbit" viewBox="0 0 760 300" aria-hidden="true">
+        <circle cx="380" cy="150" r="104"/>
+        <circle cx="380" cy="150" r="148" stroke-dasharray="5 7"/>
+        <ellipse cx="380" cy="150" rx="250" ry="62" transform="rotate(-8 380 150)" stroke-opacity=".5"/>
+        <circle cx="598" cy="96" r="4.5" fill="#fff" stroke="none"/>
+        <circle cx="152" cy="190" r="3.5" fill="#f0a6e4" stroke="none"/>
+        <circle cx="472" cy="278" r="3" fill="#b9a4f5" stroke="none"/>
+        <g fill="#fff" stroke="none">
+          <path d="M130 48L132.8 57.2L142 60L132.8 62.8L130 72L127.2 62.8L118 60L127.2 57.2Z" opacity=".9"/>
+          <path d="M640 221L642 228L649 230L642 232L640 239L638 232L631 230L638 228Z" opacity=".8"/>
+          <path d="M690 34L691.4 38.6L696 40L691.4 41.4L690 46L688.6 41.4L684 40L688.6 38.6Z" opacity=".7"/>
+        </g>
+      </svg>
+      <span class="veye">Your course</span>
+      <h1>Modules</h1>
+      <p class="isub">Finish a lesson to unlock the next one.</p>
+    </div>
+
+    <div id="modules" class="mgrid"></div>
   </section>
 
   <!-- VIEW 2: one lesson -->
@@ -40,8 +63,14 @@
     <div class="vend">
       <p class="vend-t">Ready to put it to work?</p>
       <p class="vend-s">You have the map. Now let your hands learn it.</p>
-      <a class="pill solid big" id="practice" href="#">Practice</a>
+      <a class="pill solid big" id="practice" role="button" aria-disabled="true" title="Coming soon">Practice</a>
+      <div class="vact">
+        <button class="pill" id="mark" type="button" aria-pressed="false">Mark as passed</button>
+        <a class="pill" href="#">Back to the course</a>
+      </div>
     </div>
+    <!-- reaching this line = lesson read to the very end (unlocks the next one) -->
+    <div id="endmark" aria-hidden="true"></div>
   </section>
 
 </main>
