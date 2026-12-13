@@ -135,8 +135,8 @@ header.off { transform: translateY(calc(-100% + 90px)); pointer-events: none; }
   padding-top: calc(9px + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid rgba(255,255,255,.14);
 }
-.logo     { display: block; width: 152px; height: 50px; overflow: hidden; }
-.logo img { width: 174px; margin: -21px 0 0 -11px; display: block; }   /* fits full swirl without clipping */
+.logo     { display: flex; align-items: center; justify-content: center; width: 178px; height: 54px; overflow: visible; }
+.logo img { width: 174px; height: auto; margin: -3px 0 0 0; display: block; }
 nav       { display: flex; align-items: center; gap: 32px; }
 nav a     { color: #ece6fb; text-decoration: none; font-size: 14.5px; opacity: .9; transition: color .5s, opacity .5s; }
 nav a:hover { opacity: 1; color: var(--pink); }
@@ -342,8 +342,8 @@ footer small { display: block; margin-top: 60px; opacity: .45; font-size: 12px; 
   nav a:not(.pill) { display: none; }
   .g2, .g3, .g4 { grid-template-columns: 1fr; }
   body      { font-size: 14.5px; }
-  .logo     { width: 118px; height: 38px; }
-  .logo img { width: 136px; margin: -17px 0 0 -9px; }
+  .logo     { width: 138px; height: 42px; overflow: visible; }
+  .logo img { width: 136px; height: auto; margin: -2px 0 0 0; }
   .nav      { padding: 6px 14px; padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
   .nav .pill { padding: 6px 14px; font-size: 13px; }
   .pill     { padding: 6px 14px; font-size: 12.5px; }
@@ -457,22 +457,42 @@ main:has(#viewer:not([hidden])) { overflow-x: visible; }
     0 30px 70px -25px rgba(5,2,16,.65),
     0 0 90px rgba(175,130,255,.12);
 }
+/* static sparkles strictly in the outer left/right margins of .island (never reaching the 820px .prose blocks) */
+.island::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background-repeat: repeat-y;
+  background-size: 100% 680px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 680'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M36 74 L38.5 83 L47.5 85.5 L38.5 88 L36 97 L33.5 88 L24.5 85.5 L33.5 83 Z' opacity='.55'/%3E%3Cpath d='M68 240 L69.8 246 L75.8 247.8 L69.8 249.6 L68 255.6 L66.2 249.6 L60.2 247.8 L66.2 246 Z' opacity='.4'/%3E%3Cpath d='M30 430 L32.2 438 L40.2 440.2 L32.2 442.4 L30 450.4 L27.8 442.4 L19.8 440.2 L27.8 438 Z' opacity='.5'/%3E%3Cpath d='M74 590 L75.5 595 L80.5 596.5 L75.5 598 L74 603 L72.5 598 L67.5 596.5 L72.5 595 Z' opacity='.38'/%3E%3Ccircle cx='54' cy='160' r='1.6' opacity='.45'/%3E%3Ccircle cx='44' cy='340' r='1.4' opacity='.35'/%3E%3Ccircle cx='60' cy='515' r='1.7' opacity='.45'/%3E%3Cpath d='M1042 115 L1044.5 124 L1053.5 126.5 L1044.5 129 L1042 138 L1039.5 129 L1030.5 126.5 L1039.5 124 Z' opacity='.55'/%3E%3Cpath d='M1012 305 L1013.8 311 L1019.8 312.8 L1013.8 314.6 L1012 320.6 L1010.2 314.6 L1004.2 312.8 L1010.2 311 Z' opacity='.4'/%3E%3Cpath d='M1048 485 L1050.2 493 L1058.2 495.2 L1050.2 497.4 L1048 505.4 L1045.8 497.4 L1037.8 495.2 L1045.8 493 Z' opacity='.5'/%3E%3Cpath d='M1006 625 L1007.5 630 L1012.5 631.5 L1007.5 633 L1006 638 L1004.5 633 L999.5 631.5 L1004.5 630 Z' opacity='.38'/%3E%3Ccircle cx='1024' cy='210' r='1.6' opacity='.45'/%3E%3Ccircle cx='1034' cy='395' r='1.4' opacity='.35'/%3E%3Ccircle cx='1020' cy='565' r='1.7' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+}
+.island > * { position: relative; z-index: 1; }
 
 /* title block: neat, unclipped glow sitting behind the white orbit circles */
 .vh {
   position: relative; isolation: isolate; text-align: center;
-  padding: 24px 24px 20px; margin: 0 auto 10px; max-width: 720px;
+  padding: 58px 24px 48px; margin: 0 auto 6px; max-width: 760px; overflow: visible;
 }
 .vh::before {
-  content: ""; position: absolute; left: 50%; top: 50%;
-  width: min(560px, 100%); height: 240px; transform: translate(-50%, -50%);
+  content: ""; position: absolute; left: 50%; top: 52%;
+  width: min(560px, 100%); height: 250px; transform: translate(-50%, -50%);
   z-index: -2; pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,166,228,.17), rgba(190,150,255,.08) 45%, transparent 74%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,166,228,.22), rgba(190,150,255,.11) 45%, transparent 74%);
 }
 .vh .orbit {
   position: absolute; left: 50%; top: 52%;
-  width: min(430px, 84%); max-width: 100%; height: auto;
-  transform: translate(-50%,-50%); z-index: -1; opacity: .6;
+  width: min(330px, 76%); height: auto;
+  transform: translate(-50%,-50%); z-index: -1; opacity: .95; overflow: visible;
+}
+.vh .orbit circle, .vh .orbit ellipse, .vh .orbit path {
+  stroke: rgba(255,255,255,.82);
+}
+/* static sparkles & celestial shapes around the lesson title */
+.vh::after {
+  content: ""; position: absolute; left: 50%; top: 52%;
+  width: min(540px, 96%); height: 260px; transform: translate(-50%, -50%);
+  z-index: -1; pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 260'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M78 52 L81 62 L91 65 L81 68 L78 78 L75 68 L65 65 L75 62 Z' opacity='.9'/%3E%3Cpath d='M462 46 L464.5 54 L472.5 56.5 L464.5 59 L462 67 L459.5 59 L451.5 56.5 L459.5 54 Z' opacity='.85'/%3E%3Cpath d='M52 178 L54 185 L61 187 L54 189 L52 196 L50 189 L43 187 L50 185 Z' opacity='.75'/%3E%3Cpath d='M484 186 L487 196 L497 199 L487 202 L484 212 L481 202 L471 199 L481 196 Z' opacity='.9'/%3E%3Cpath d='M124 212 L125.5 217 L130.5 218.5 L125.5 220 L124 225 L122.5 220 L117.5 218.5 L122.5 217 Z' opacity='.7'/%3E%3Cpath d='M416 24 L417.5 29 L422.5 30.5 L417.5 32 L416 37 L414.5 32 L409.5 30.5 L414.5 29 Z' opacity='.7'/%3E%3Ccircle cx='106' cy='116' r='2' opacity='.8'/%3E%3Ccircle cx='440' cy='124' r='2.2' opacity='.85'/%3E%3Ccircle cx='148' cy='38' r='1.5' opacity='.65'/%3E%3Ccircle cx='396' cy='218' r='1.8' opacity='.75'/%3E%3C/g%3E%3C/svg%3E");
 }
 .veye {
   display: inline-flex; justify-content: center; align-items: center; gap: 12px;
@@ -490,10 +510,7 @@ main:has(#viewer:not([hidden])) { overflow-x: visible; }
   background: linear-gradient(90deg,#f8efff,#f4a9e6); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 24px rgba(240,166,228,.35));
 }
-.vh::after {
-  content: ""; display: block; width: min(260px, 56%); height: 1px; margin: 6px auto 0;
-  background: linear-gradient(90deg, transparent, rgba(240,166,228,.55), rgba(201,182,247,.45), transparent);
-}
+
 
 /* end of lesson: encouragement + the Practice button */
 .vend { margin-top: 56px; padding-top: 40px; text-align: center; border-top: 1px solid; border-image: linear-gradient(90deg,transparent,rgba(201,182,247,.45),transparent) 1; }
@@ -530,7 +547,7 @@ main:has(#viewer:not([hidden])) { overflow-x: visible; }
 
 /* section headings: eyebrow (data-s) + serif title + script-gradient word */
 .prose h2 {
-  position: relative; margin: 76px 0 14px; padding-top: 34px; font-weight: 500;
+  position: relative; margin: 44px 0 12px; padding-top: 22px; font-weight: 500;
   font-size: clamp(2.1rem,5.4vw,2.8rem); line-height: 1.1;
   border-top: 1px solid; border-image: linear-gradient(90deg,rgba(201,182,247,.5),transparent 80%) 1;
 }
@@ -857,6 +874,7 @@ main:has(#viewer:not([hidden])) { overflow-x: visible; }
     backdrop-filter: blur(20px) saturate(125%);
     -webkit-backdrop-filter: blur(20px) saturate(125%);
   }
+  .island::before { display: none; }
   .island {
     padding: 20px 14px 24px;
     border-radius: 26px 26px 0 0;
