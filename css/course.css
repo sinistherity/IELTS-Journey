@@ -1,0 +1,189 @@
+/* ==========================================================================
+   IELTS Journey: course index (course.html). Loads AFTER style.css.
+   Everything here is new class names, so the old module rules in style.css
+   (section 15: .mod .row-link .part) are no longer used.
+   Performance: no backdrop-filter on the big blocks, no canvas, no JS animation.
+   ========================================================================== */
+
+.course:has(#index:not([hidden])) { max-width: 1260px; padding-top: 112px; }
+#index { position: relative; }
+
+/* ---- title ------------------------------------------------------------- */
+.ihead { position: relative; isolation: isolate; text-align: center; padding: 10px 0 52px; }
+.ihead::before {
+  content: ""; position: absolute; left: 50%; top: 48%; width: min(640px,100%); height: 250px;
+  transform: translate(-50%,-50%); z-index: -2; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,166,228,.22), rgba(190,150,255,.1) 45%, transparent 74%);
+}
+.ihead .orbit {
+  position: absolute; left: 50%; top: 47%; width: min(760px,100%); height: auto;
+  transform: translate(-50%,-50%); z-index: -1; overflow: visible; stroke: rgba(255,255,255,.62);
+}
+.ihead h1 {
+  margin: .06em 0 .04em; padding: .06em .25em;
+  font: 400 clamp(5rem,15vw,8.6rem)/1 "Great Vibes", cursive;
+  background: linear-gradient(90deg,#f8efff,#f4a9e6); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 24px rgba(240,166,228,.35));
+}
+.isub { margin: 0 auto; max-width: 420px; opacity: .72; font-size: 15px; }
+
+/* ---- static orbit decor (svg only) ------------------------------------- */
+.deco { position: absolute; pointer-events: none; z-index: 1; overflow: visible; }
+.deco-r { right: -96px; top: 262px; width: 210px; }
+.deco-l { left: -160px; top: 330px; width: 300px; }
+.deco-b { left: 50%; bottom: -150px; width: 1200px; max-width: 100vw; transform: translateX(-50%); }
+
+/* ---- the two blocks ---------------------------------------------------- */
+.mgrid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+.mblock {
+  position: relative; padding: 30px 26px 28px; border-radius: 34px;
+  background:
+    radial-gradient(ellipse 80% 20% at 100% 0%, var(--ga), transparent),
+    radial-gradient(ellipse 70% 16% at 0% 100%, var(--gb), transparent),
+    linear-gradient(170deg, rgba(30,14,58,.8), rgba(17,8,36,.76));
+  border: 1px solid rgba(225,215,255,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 70px -25px rgba(5,2,16,.7), 0 0 80px var(--gc);
+}
+.mblock.l { --ga: rgba(150,120,240,.3);  --gb: rgba(210,130,235,.16); --gc: rgba(150,120,255,.12); }
+.mblock.r { --ga: rgba(240,166,228,.26); --gb: rgba(130,115,235,.2);  --gc: rgba(240,166,228,.1); }
+
+.mhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 2px 14px; border-bottom: 1px solid rgba(220,210,255,.18); }
+.mblock h2 { margin: 0; font: 500 clamp(2rem,3.2vw,2.7rem)/1.05 var(--serif); }
+.mblock h2 em {
+  font: 400 1.4em/1 "Great Vibes", cursive; font-style: normal; padding: .08em .12em;
+  filter: drop-shadow(0 0 14px rgba(240,166,228,.4));
+}
+.mblock.l h2 em { background-image: linear-gradient(90deg,#f1e9ff,#b9a4f5); }
+.mblock.r h2 em { background-image: linear-gradient(90deg,#ffe3f8,#f0a6e4); }
+.mtag {
+  flex: none; margin-bottom: 8px; padding: 6px 13px; border-radius: 999px; white-space: nowrap;
+  font: 500 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--lav);
+  border: 1px solid rgba(220,210,255,.3); background: rgba(255,255,255,.05);
+}
+.mblurb { margin: 16px 2px 20px; font-size: 14.5px; line-height: 1.55; opacity: .78; max-width: 46ch; }
+
+/* ---- Introduction / Conclusion: slim dashed pills ---------------------- */
+.msp {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 20px 11px 14px;
+  border-radius: 999px; border: 1px dashed rgba(220,210,255,.42); background: rgba(255,255,255,.015);
+  color: var(--ink); text-decoration: none;
+  transition: border-color .6s ease, background .6s ease, box-shadow .7s ease;
+}
+.msp .msp-i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--pink); background: rgba(240,166,228,.1); }
+.msp .msp-i svg { width: 16px; height: 16px; }
+.msp .k { font: italic 500 1.35rem/1 var(--serif); color: #f6ecff; }
+.msp .ltag { margin-left: auto; }
+a.msp:hover { border-color: rgba(240,166,228,.7); background: rgba(240,166,228,.08); box-shadow: 0 0 28px rgba(240,166,228,.2); }
+.msp.locked, .msp.soon { opacity: .6; }
+.mparts { margin: 14px 0; }
+
+/* ---- module rows (1. Grammar ...) -------------------------------------- */
+.mrow {
+  position: relative; margin: 12px 0; border-radius: 22px;
+  border: 1px solid rgba(225,215,255,.26);
+  background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+  transition: border-color .7s ease, box-shadow .8s ease, background .7s ease;
+}
+.mrow::before {     /* the lit top edge */
+  content: ""; position: absolute; left: 12%; right: 12%; top: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(244,169,230,.95), transparent); opacity: .5; transition: opacity .7s ease;
+}
+.mrow::after {      /* soft bloom under it */
+  content: ""; position: absolute; left: 14%; right: 14%; top: -8px; height: 26px; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,166,228,.35), transparent 70%); opacity: 0; transition: opacity .8s ease;
+}
+.mrow:hover, .mrow[open] { border-color: rgba(240,166,228,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 34px rgba(214,110,210,.16); }
+.mrow:hover::before, .mrow[open]::before { opacity: 1; }
+.mrow:hover::after, .mrow[open]::after { opacity: .8; }
+
+.mrow summary {
+  display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 14px;
+  padding: 14px 18px; cursor: pointer; list-style: none; border-radius: 22px;
+}
+.mrow summary::-webkit-details-marker { display: none; }
+.ico { width: 42px; height: 42px; color: #d9ccff; }
+.mtxt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mt { font: 600 1.12rem/1.25 var(--sans); color: #fff; }
+.mn { font-style: normal; color: var(--pink); margin-right: 2px; }
+.md { font-size: 13px; line-height: 1.4; opacity: .68; }
+.mr { display: flex; align-items: center; gap: 10px; }
+.mchip { font: 500 11.5px var(--sans); padding: 4px 11px; border-radius: 999px; color: var(--lav); background: rgba(201,182,247,.1); border: 1px solid rgba(201,182,247,.22); white-space: nowrap; }
+.chev { width: 18px; height: 18px; color: var(--lav); transition: transform .5s var(--ease); }
+.mrow[open] .chev { transform: rotate(180deg); }
+
+.lbody { padding: 2px 12px 12px; animation: lin .5s var(--ease); }
+@keyframes lin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.soonp { margin: 4px 8px 6px; font-size: 14px; opacity: .55; font-style: italic; }
+
+/* ---- lesson rows (01, 02 ...) ------------------------------------------ */
+.lrow {
+  display: flex; align-items: center; gap: 8px; margin: 7px 0; padding: 4px 8px 4px 4px; border-radius: 16px;
+  border: 1px solid rgba(220,210,255,.14); background: rgba(8,3,20,.34);
+  transition: border-color .6s ease, box-shadow .7s ease, background .6s ease;
+}
+.lrow:not(.locked):not(.soon):hover { border-color: rgba(240,166,228,.45); box-shadow: 0 0 24px rgba(240,166,228,.16); }
+.lmain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.lnum { flex: none; min-width: 26px; font: italic 500 1.2rem/1 var(--serif); color: var(--pink); }
+.ltitle { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ltag { flex: none; display: inline-flex; align-items: center; gap: 5px; font: 500 10.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--lav); opacity: .75; }
+.ltag.read { color: var(--pink); opacity: .9; }
+.ltag svg { width: 12px; height: 12px; }
+.lrow.locked .lnum, .lrow.locked .ltitle, .lrow.soon .lnum, .lrow.soon .ltitle { opacity: .42; }
+.lrow.soon { border-style: dashed; }
+.lrow.done { border-color: rgba(240,166,228,.4); background: linear-gradient(160deg, rgba(214,130,222,.14), rgba(130,100,230,.06)); }
+
+.lacts { flex: none; display: flex; align-items: center; gap: 8px; }
+.pill.sm { padding: 5px 15px; font-size: 12.5px; box-shadow: 0 0 14px var(--glow-lav), inset 0 0 8px rgba(255,255,255,.07); }
+.pill[aria-disabled="true"] { cursor: default; }
+.pill[aria-disabled="true"]:hover { transform: none; background: rgba(255,255,255,.07); box-shadow: 0 0 22px var(--glow-lav), inset 0 0 12px rgba(255,255,255,.07); }
+.pill.sm.prac { color: #fff; opacity: .85; }
+.lrow.locked .prac, .lrow.soon .prac { opacity: .35; }
+
+.tick {
+  width: 30px; height: 30px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(220,210,255,.45); background: transparent; color: transparent;
+  transition: background .5s ease, border-color .5s ease, box-shadow .6s ease, color .4s ease;
+}
+.tick svg { width: 15px; height: 15px; }
+.tick:hover:not(:disabled) { border-color: var(--pink); color: rgba(240,166,228,.7); box-shadow: 0 0 16px rgba(240,166,228,.35); }
+.tick[aria-pressed="true"] { background: var(--grad-btn); border-color: transparent; color: #1a0b2b; box-shadow: 0 0 16px rgba(240,166,228,.45); }
+.tick:disabled { opacity: .25; cursor: default; }
+
+/* ---- end of a lesson: extra actions + read marker ---------------------- */
+.vact { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+#mark[aria-pressed="true"] { background: var(--grad-btn); border-color: transparent; color: #1a0b2b !important; font-weight: 600; }
+#endmark { height: 1px; }
+
+/* ---- smaller screens --------------------------------------------------- */
+@media (max-width: 1180px) { .deco-r, .deco-l { display: none; } }
+@media (max-width: 980px) {
+  .mgrid { grid-template-columns: 1fr; gap: 26px; }
+  .mblock { max-width: 640px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 860px) {
+  .course:has(#index:not([hidden])) { padding-top: 84px; }
+  .ihead { padding-bottom: 32px; }
+  .ihead h1 { font-size: clamp(4.2rem,22vw,6rem); }
+  .isub { font-size: 13.5px; }
+  .deco-b { display: none; }
+  .mblock { padding: 22px 14px 18px; border-radius: 26px; }
+  .mhead { flex-wrap: wrap; align-items: center; }
+  .mblock h2 { font-size: clamp(1.7rem,8vw,2.1rem); }
+  .mtag { font-size: 9.5px; padding: 5px 10px; margin-bottom: 4px; }
+  .mblurb { font-size: 13.5px; margin: 12px 2px 16px; }
+  .msp { padding: 9px 14px 9px 10px; }
+  .msp .k { font-size: 1.2rem; }
+  .mrow { border-radius: 18px; }
+  .mrow summary { grid-template-columns: 34px 1fr auto; gap: 10px; padding: 11px 12px; border-radius: 18px; }
+  .ico { width: 34px; height: 34px; }
+  .mt { font-size: 1rem; }
+  .md { font-size: 12px; }
+  .mchip { font-size: 10.5px; padding: 3px 9px; }
+  .lbody { padding: 0 8px 8px; }
+  .lmain { gap: 9px; padding: 8px 6px; }
+  .ltitle { font-size: 14px; white-space: normal; }
+  .ltag .tt { display: none; }
+  .pill.sm { padding: 4px 11px; font-size: 11.5px; }
+  .tick { width: 28px; height: 28px; }
+}
